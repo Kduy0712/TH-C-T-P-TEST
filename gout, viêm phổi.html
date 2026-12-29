@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gehihi Exam - Luyện Tập Thực Tập Dược Lâm Sàng Buổi 3: Gout &amp; Viêm Phổi</title>
+  <style>
+    :root {
+      --bg-page: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --text-body: #262F3D;
+      --text-head: #111827;
+      --text-muted: #64748B;
+      --border: #E5E7EB;
+      --navy: #1E3A5F;
+      --navy-hover: #152C49;
+      --pine: #166534;
+      --pine-bg: #F2F9F5;
+      --pine-border: #16A34A;
+      --burgundy: #9F1239;
+      --burgundy-bg: #FDF2F4;
+      --burgundy-border: #E11D48;
+      --amber: #92400E;
+      --amber-bg: #FEF9E7;
+      --amber-border: #D97706;
+      --pill-bg: #F1F5F9;
+    }
+    [data-theme="sepia"] {
+      --bg-page: #F3EFE6;
+      --bg-card: #FBF8F1;
+      --bg-soft: #F5F0E5;
+      --text-body: #332A20;
+      --text-head: #1F1811;
+      --text-muted: #6B5D4D;
+      --border: #E2D9C8;
+      --navy: #1E3A5F;
+      --navy-hover: #152C49;
+      --pine: #166534;
+      --pine-bg: #EFF6F0;
+      --pine-border: #15803D;
+      --burgundy: #9F1239;
+      --burgundy-bg: #F9EDED;
+      --burgundy-border: #BE123C;
+      --amber: #92400E;
+      --amber-bg: #F7EFE0;
+      --amber-border: #D97706;
+      --pill-bg: #EFEAE0;
+    }
+    [data-theme="dark"] {
+      --bg-page: #0F141B;
+      --bg-card: #171E29;
+      --bg-soft: #1D2633;
+      --text-body: #D8DEE9;
+      --text-head: #F1F5F9;
+      --text-muted: #8B9BB0;
+      --border: #2A3547;
+      --navy: #3B82F6;
+      --navy-hover: #2563EB;
+      --pine: #86EFAC;
+      --pine-bg: rgba(22, 163, 74, 0.14);
+      --pine-border: #22C55E;
+      --burgundy: #FDA4AF;
+      --burgundy-bg: rgba(253, 164, 175, 0.12);
+      --burgundy-border: #FB7185;
+      --amber: #FCD34D;
+      --amber-bg: rgba(217, 119, 6, 0.14);
+      --amber-border: #F59E0B;
+      --pill-bg: rgba(147, 197, 253, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-body);
+      font-size: 15px;
+      line-height: 1.66;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* SINGLE-LINE COMPACT TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 20px;
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .brand-badge {
+      background: var(--pill-bg);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .brand-badge { color: #93C5FD; }
+    .brand-title { font-weight: 700; font-size: 0.94rem; color: var(--text-head); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topbar-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-body);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--navy); color: var(--text-head); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-hover); color: #FFFFFF; }
+    .btn-danger, .btn-amber { background: var(--bg-card); color: var(--text-body); border-color: var(--border); }
+    .btn-subtle { background: transparent; color: var(--text-muted); border-color: var(--border); padding: 4px 10px; font-size: 0.78rem; }
+
+    .shell { max-width: 1380px; margin: 14px auto 48px auto; padding: 0 20px; }
+    .question-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .strip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .strip-stats { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-muted); flex-shrink: 0; }
+    .progress-track { width: 84px; height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--pine-border); transition: width 0.25s ease; }
+    .palette-row { display: none; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .question-strip.palette-open .palette-row { display: flex; }
+    .pal-btn {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-body);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      position: relative;
+    }
+    .pal-btn.current { border-color: var(--navy); box-shadow: 0 0 0 1.5px var(--navy); }
+    .pal-btn.answered { background: var(--pill-bg); color: var(--navy); border-color: var(--navy); }
+    .pal-btn.p-correct { background: var(--pine-bg); color: var(--pine); border-color: var(--pine-border); }
+    .pal-btn.p-wrong { background: var(--burgundy-bg); color: var(--burgundy); border-color: var(--burgundy-border); }
+    .pal-btn.p-pending { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .pal-btn.flagged::after { content: "★"; position: absolute; top: -6px; right: -3px; font-size: 0.62rem; color: var(--amber); }
+    .pal-btn.is-real { border-color: var(--amber-border); }
+    .pal-btn.is-real::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber-border);
+    }
+    .real-exam-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .real-exam-banner.visible { display: flex; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 820px);
+      justify-content: center;
+      gap: 18px;
+      align-items: start;
+    }
+    .workspace.has-case { grid-template-columns: 44% 56%; justify-content: stretch; }
+    .case-pane {
+      display: none;
+      position: sticky;
+      top: 62px;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .workspace.has-case .case-pane { display: block; }
+    .case-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 4px; }
+    .case-title { font-size: 1.02rem; font-weight: 700; color: var(--text-head); margin-bottom: 10px; }
+    .case-body { font-size: 0.93rem; white-space: pre-line; margin-bottom: 12px; }
+    table.lab-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    table.lab-table th { background: var(--bg-soft); text-align: left; padding: 7px 10px; border: 1px solid var(--border); font-weight: 700; color: var(--text-head); }
+    table.lab-table td { padding: 6px 10px; border: 1px solid var(--border); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .q-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.82rem; }
+    .q-num-pill { color: var(--text-head); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .q-meta-sep { color: var(--text-muted); }
+    .q-topic-pill { color: var(--text-muted); font-weight: 500; }
+    .q-type-pill { display: none; background: var(--pill-bg); color: var(--navy); border: 1px solid var(--border); font-weight: 600; font-size: 0.72rem; padding: 1px 7px; border-radius: 5px; margin-left: 4px; }
+    .q-type-pill.visible { display: inline-block; }
+    [data-theme="dark"] .q-type-pill { color: #93C5FD; }
+    .q-real-pill {
+      display: none;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+    .q-real-pill.visible { display: inline-flex; align-items: center; gap: 4px; }
+    .card.is-real-card { border-top: 3px solid var(--amber-border); }
+    .q-real-notice {
+      display: none;
+      margin-bottom: 11px;
+      padding: 7px 11px;
+      border-radius: 7px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .q-real-notice.visible { display: block; }
+    .real-summary-note {
+      display: none;
+      font-size: 0.82rem;
+      color: var(--amber);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .real-summary-note.visible { display: block; }
+    .flag-btn {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .flag-btn:hover { border-color: var(--navy); color: var(--text-head); }
+    .flag-btn.flagged { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .q-stem { font-size: 1.02rem; font-weight: 600; color: var(--text-head); margin-bottom: 14px; white-space: pre-line; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-row { display: flex; align-items: stretch; gap: 6px; }
+    .option-btn {
+      flex: 1;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.52;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-body);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--navy); background: var(--bg-card); }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.struck { opacity: 0.45; }
+    .option-btn.struck .opt-text { text-decoration: line-through; }
+    .strike-btn {
+      flex-shrink: 0;
+      width: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .strike-btn:hover { border-color: var(--burgundy-border); color: var(--burgundy); }
+    .strike-btn.active { background: var(--burgundy-bg); color: var(--burgundy); border-color: var(--burgundy-border); }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-body);
+      font-weight: 700;
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .opt-letter.square { border-radius: 5px; }
+    .option-btn.selected { border-color: var(--navy); background: var(--pill-bg); }
+    .option-btn.selected .opt-letter { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .option-btn.correct { border-color: var(--pine-border); background: var(--pine-bg); opacity: 1 !important; }
+    .option-btn.correct .opt-letter { background: var(--pine-border); color: #FFFFFF; border-color: var(--pine-border); }
+    .option-btn.wrong { border-color: var(--burgundy-border); background: var(--burgundy-bg); opacity: 1 !important; }
+    .option-btn.wrong .opt-letter { background: var(--burgundy-border); color: #FFFFFF; border-color: var(--burgundy-border); }
+    .multi-check-bar { margin-top: 12px; display: none; }
+    .multi-check-bar.visible { display: block; }
+
+    .rubric-area { display: none; flex-direction: column; gap: 12px; }
+    .rubric-area.visible { display: flex; }
+    .rubric-input {
+      width: 100%;
+      min-height: 105px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .rubric-checklist {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 13px 15px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .rubric-checklist.visible { display: flex; }
+    .rubric-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.91rem; cursor: pointer; }
+    .rubric-item input { margin-top: 4px; width: 16px; height: 16px; cursor: pointer; }
+    .rubric-pts { font-weight: 700; color: var(--pine); font-size: 0.8rem; white-space: nowrap; }
+
+    /* PROGRESSIVE HINT + CLUE HIGHLIGHT + TAKEAWAY NOTE */
+    .hint-wrap { margin-bottom: 12px; display: none; }
+    .hint-wrap.visible { display: block; }
+    .hint-box {
+      margin-top: 8px;
+      padding: 9px 13px;
+      border-radius: 7px;
+      background: var(--bg-soft);
+      border-left: 2.5px solid var(--amber-border);
+      color: var(--text-body);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .hint-box.visible { display: block; }
+    mark.clue-mark {
+      background: #FEF3C7;
+      color: #78350F;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    [data-theme="dark"] mark.clue-mark {
+      background: rgba(250, 204, 21, 0.24);
+      color: #FEF08A;
+    }
+    .takeaway-wrap {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .takeaway-input {
+      flex: 1;
+      min-width: 220px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px dashed var(--border);
+      background: var(--bg-card);
+      color: var(--text-body);
+    }
+    .takeaway-input:focus { outline: 2px solid var(--navy); border-style: solid; }
+    .review-takeaway {
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border-left: 2.5px solid var(--amber-border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    /* EXPLANATION + COLLAPSIBLE ORIGINAL SLIDE EVIDENCE */
+    .explain-box {
+      margin-top: 15px;
+      padding: 13px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pine-border);
+      background: var(--bg-soft);
+      display: none;
+    }
+    .explain-box.visible { display: block; }
+    .explain-box.is-wrong { border-left-color: var(--burgundy-border); }
+    .explain-box.is-pending { border-left-color: var(--amber-border); }
+    .explain-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .explain-head.ok { color: var(--pine); }
+    .explain-head.err { color: var(--burgundy); }
+    .explain-head.pending { color: var(--amber); }
+    .explain-source { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); background: var(--bg-card); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; }
+    .explain-body { font-size: 0.92rem; line-height: 1.62; white-space: pre-line; }
+
+    .evidence-box {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    .evidence-box summary {
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--pill-bg);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    [data-theme="dark"] .evidence-box summary { color: #93C5FD; }
+    .evidence-box summary::-webkit-details-marker { display: none; }
+    .evidence-content { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .evidence-text { font-size: 0.85rem; white-space: pre-line; color: var(--text-body); border-left: 2.5px solid var(--border); padding-left: 10px; }
+    .evidence-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      cursor: zoom-in;
+    }
+
+    .img-zoom-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: auto;
+    }
+    .img-zoom-modal.open { display: flex; }
+    .img-zoom-modal img { margin: auto; max-width: 95vw; max-height: 92vh; border-radius: 8px; background: #FFFFFF; cursor: zoom-out; }
+
+    .nav-footer { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* SUMMARY + 1-PAGE MISTAKE REVIEW SHEET */
+    .summary-banner {
+      display: none;
+      margin-bottom: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .summary-banner.visible { display: block; }
+    .summary-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .score-big { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-head); }
+    .pending-note { font-size: 0.82rem; color: var(--amber); font-weight: 600; margin-top: 2px; }
+    .topic-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 4px; }
+    .topic-stat { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; }
+    .topic-stat strong { display: block; margin-bottom: 2px; color: var(--text-head); }
+
+    .review-sheet {
+      display: none;
+      margin-bottom: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .review-sheet.visible { display: block; }
+    .review-sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .review-item {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--burgundy-border);
+      border-radius: 9px;
+      background: var(--bg-soft);
+      margin-bottom: 12px;
+    }
+    .review-item.flagged-only { border-left-color: var(--amber-border); }
+    .review-item-meta { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .review-item-stem { font-weight: 700; font-size: 0.95rem; color: var(--text-head); margin-bottom: 6px; }
+    .review-item-ans { font-size: 0.88rem; color: var(--pine); font-weight: 700; margin-bottom: 6px; }
+    .review-item-exp { font-size: 0.88rem; line-height: 1.55; white-space: pre-line; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.50);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20);
+    }
+    .modal-title { font-weight: 700; font-size: 1.02rem; color: var(--text-head); margin-bottom: 8px; }
+    .modal-msg { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    @media (max-width: 960px) {
+      .topbar-inner { flex-wrap: wrap; }
+      .workspace.has-case { grid-template-columns: 1fr; }
+      .case-pane { position: static; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" title="Luyện Tập Thực Tập Dược Lâm Sàng Buổi 3: Gout &amp; Viêm Phổi Tổng hợp câu đề thật (Pretest &amp; Posttest TTDLS) + Câu tự sinh quét kín Giáo trình Bài 25, Bài 26 &amp; Slide 40–41">
+        <span class="brand-badge">GEHIHI EXAM</span>
+        <span class="brand-title">Luyện Tập Thực Tập Dược Lâm Sàng Buổi 3: Gout &amp; Viêm Phổi</span>
+      </div>
+      <div class="topbar-controls">
+        <button type="button" class="btn btn-primary" id="btn-early-summary">Tổng kết &amp; Lưu</button>
+        <button type="button" class="btn" id="btn-shuffle">Xáo đề</button>
+        <button type="button" class="btn" id="btn-theme">Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="summary-banner" id="summary-banner">
+      <div class="summary-top">
+        <div>
+          <div style="font-size:0.76rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;" id="summary-label">Tổng kết kết quả luyện tập</div>
+          <div class="score-big" id="score-big">0/0 (0%)</div>
+          <div class="real-summary-note" id="real-summary-note"></div>
+          <div class="pending-note" id="pending-note"></div>
+          <div class="export-status" id="export-status" style="font-size:0.8rem;font-weight:600;color:var(--pine);margin-top:4px;"></div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="btn-review-sheet">Xem gọn câu sai &amp; gắn cờ</button>
+          <button type="button" class="btn" id="btn-export-result" title="Lưu lại kết quả (.json) để nạp vào _EXAM_BANK.db của môn">Lưu lại (.json)</button>
+          <button type="button" class="btn" id="btn-retry-wrong">Làm lại câu sai</button>
+          <button type="button" class="btn" id="btn-retry-wrong-flagged">Làm lại sai + gắn cờ</button>
+          <button type="button" class="btn btn-primary" id="btn-reset-all">Làm lại toàn bộ</button>
+          <button type="button" class="btn" id="btn-hide-summary">Đóng</button>
+        </div>
+      </div>
+      <div class="topic-bars" id="topic-bars"></div>
+    </div>
+
+    <section class="review-sheet" id="review-sheet">
+      <div class="review-sheet-head">
+        <strong style="font-size:0.96rem;color:var(--text-head);">Sổ tay Lỗ hổng — Toàn bộ câu sai &amp; câu gắn cờ</strong>
+        <button type="button" class="btn" id="btn-close-review">Đóng sổ tay</button>
+      </div>
+      <div id="review-sheet-list"></div>
+    </section>
+
+    <nav class="question-strip" id="question-strip" aria-label="Bảng điều hướng câu hỏi">
+      <div class="strip-bar">
+        <div class="strip-stats">
+          <span>Đã làm: <strong id="stat-answered">0/0</strong></span>
+          <span>· Đạt: <strong id="stat-correct" style="color:var(--pine);">0/0</strong></span>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <button type="button" class="btn btn-subtle" id="btn-toggle-palette">Danh sách câu ▾</button>
+      </div>
+      <div class="real-exam-banner" id="real-exam-banner">
+        <span id="real-exam-banner-text"></span>
+        <button type="button" class="btn btn-subtle" id="btn-next-real">Xem câu đề thật ›</button>
+      </div>
+      <div class="palette-row" id="palette-grid"></div>
+    </nav>
+
+    <div class="workspace" id="workspace">
+      <aside class="case-pane" id="case-pane">
+        <span class="case-badge">Hồ sơ bệnh án lâm sàng</span>
+        <div class="case-title" id="case-title"></div>
+        <div class="case-body" id="case-body"></div>
+        <div id="case-labs"></div>
+      </aside>
+
+      <article class="card" id="question-card">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="q-num-pill" id="q-num-pill">Câu 01</span>
+            <span class="q-meta-sep">·</span>
+            <span class="q-topic-pill" id="q-topic-pill"></span>
+            <span class="q-type-pill" id="q-type-pill"></span>
+            <span class="q-real-pill" id="q-real-pill"></span>
+          </div>
+          <button type="button" class="flag-btn" id="btn-flag">Đánh dấu</button>
+        </div>
+        <div class="q-real-notice" id="q-real-notice"></div>
+        <div class="q-stem" id="q-stem"></div>
+        <div class="hint-wrap" id="hint-wrap">
+          <button type="button" class="btn btn-subtle" id="btn-hint">Gợi ý tư duy</button>
+          <div class="hint-box" id="hint-box"></div>
+        </div>
+        <div class="options-list" id="options-list"></div>
+        <div class="multi-check-bar" id="multi-check-bar">
+          <button type="button" class="btn btn-primary" id="btn-check-multi">Chốt đáp án câu này</button>
+        </div>
+        <div class="rubric-area" id="rubric-area">
+          <textarea class="rubric-input" id="rubric-input" placeholder="Gõ nhanh phác đồ, cơ chế hoặc các ý chính của bạn vào đây trước khi đối chiếu thang điểm..."></textarea>
+          <div>
+            <button type="button" class="btn btn-primary" id="btn-reveal-rubric">Đối chiếu thang điểm (Rubric)</button>
+          </div>
+          <div class="rubric-checklist" id="rubric-checklist"></div>
+        </div>
+        <div class="explain-box" id="explain-box">
+          <div class="explain-head" id="explain-head">
+            <span id="explain-status"></span>
+            <span class="explain-source" id="explain-source"></span>
+          </div>
+          <div class="explain-body" id="explain-body"></div>
+          <div class="takeaway-wrap">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);">Tự nhắc:</span>
+            <input type="text" class="takeaway-input" id="takeaway-input" placeholder="Gõ 1 câu rút kinh nghiệm bằng lời của bạn (tự lưu vào Sổ tay Lỗ hổng)...">
+          </div>
+          <div id="evidence-slot"></div>
+        </div>
+        <div class="nav-footer">
+          <button type="button" class="btn" id="btn-prev">‹ Câu trước</button>
+          <button type="button" class="btn btn-primary" id="btn-next">Câu sau ›</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="img-zoom-modal" id="img-zoom-modal" role="dialog" aria-modal="true">
+    <img id="img-zoom-target" src="" alt="Anh slide goc phong to">
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-title" id="modal-title">Xác nhận</div>
+      <div class="modal-msg" id="modal-msg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modal-cancel">Hủy</button>
+        <button type="button" class="btn btn-primary" id="modal-confirm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="exam-data">{"title": "Luyện Tập Thực Tập Dược Lâm Sàng Buổi 3: Gout & Viêm Phổi", "subtitle": "Tổng hợp câu đề thật (Pretest & Posttest TTDLS) + Câu tự sinh quét kín Giáo trình Bài 25, Bài 26 & Slide 40–41", "cases": {"case_posttest_vp": {"title": "Ca lâm sàng Posttest (Đề thật) – VPCĐ nặng có tiền sử phân lập P. aeruginosa và MRSA", "body": "Bệnh nhân nam, 68 tuổi, nhập viện vì sốt cao 39,2°C, rét run, ho khạc đàm mủ xanh và khó thở tăng dần từ 2 ngày nay. Tiền sử bệnh: COPD nặng (FEV1 28%), đái tháo đường typ 2. Tiền sử vi sinh: 9 tháng trước từng nhập viện và phân lập được Pseudomonas aeruginosa từ mẫu đàm; khai thác thêm hồ sơ ghi nhận 6 tháng trước từng phân lập được Staphylococcus aureus kháng methicillin (MRSA) từ mẫu dịch tiết hô hấp.\nKhám lâm sàng lúc nhập viện: tiếp xúc tỉnh táo, nhịp thở 32 lần/phút, huyết áp 85/55 mmHg, mạch 118 lần/phút, nghe phổi có ran nổ hai đáy.", "labs": {"headers": ["Thông số", "Kết quả", "Ngưỡng tham chiếu / CURB-65"], "rows": [["Tuổi", "68 tuổi", "≥ 65 tuổi (+1 điểm)"], ["Ý thức", "Tỉnh táo", "Không thay đổi ý thức (0 điểm)"], ["BUN (Nitơ ure máu)", "24 mg/dL", "> 19 mg/dL (+1 điểm)"], ["Nhịp thở", "32 lần/phút", "≥ 30 lần/phút (+1 điểm)"], ["Huyết áp", "85/55 mmHg", "HATT < 90 hoặc HATTr ≤ 60 (+1 điểm)"], ["Tiền sử vi sinh", "P. aeruginosa (9T trước) & MRSA (6T trước)", "Yếu tố nguy cơ đa kháng (Bảng 26.11)"]]}}, "case_posttest_gout": {"title": "Ca lâm sàng Posttest (Đề thật) – Gout cấp tái phát 2 lần trong 3 tháng", "body": "Bệnh nhân nam, 56 tuổi, đến phòng khám vì sưng đau dữ dội khớp bàn ngón chân cái bên phải khởi phát từ 8 giờ trước. Khám lâm sàng không ghi nhận hạt tophi dưới da; phim X-quang khớp bàn chân chưa ghi nhận hình ảnh tổn thương khớp do gout. Tiền sử: tăng huyết áp đang kiểm soát ổn định với amlodipin 5 mg/ngày; không có tiền sử bệnh tim mạch thiếu máu cục bộ hay sỏi thận. Đáng chú ý, người bệnh khai đã xuất hiện 2 cơn gout cấp trong vòng 3 tháng gần nhất (tính cả đợt này).", "labs": {"headers": ["Chỉ số", "Kết quả", "Ghi chú lâm sàng"], "rows": [["Acid uric máu", "9,4 mg/dL", "Tăng cao (> 6 mg/dL)"], ["eGFR", "78 mL/phút/1,73 m²", "Chức năng thận bình thường"], ["Hạt tophi dưới da", "Không", "Khám thực thể âm tính"], ["Hình ảnh tổn thương khớp", "Không", "Chưa có bào mòn khớp trên X-quang"], ["Tần suất cơn gout cấp", "2 cơn / 3 tháng gần nhất", "≥ 2 cơn/năm"]]}}, "case_gout_comorbid": {"title": "Ca lâm sàng Tổng hợp – BN Gout mạn kèm bệnh thận mạn giai đoạn 4 và bệnh mạch vành", "body": "Bệnh nhân nam, 64 tuổi (người Việt Nam, dân tộc Kinh), tiền sử bệnh mạch vành ổn định (đặt stent mạch vành cách đây 2 năm), tăng huyết áp đang dùng hydrochlorothiazid 25 mg/ngày, và bệnh thận mạn giai đoạn 4. Người bệnh có tiền sử gout 3 năm nay với 3 cơn gout cấp/năm, khám thấy hạt tophi ở sụn vành tai phải. Hiện người bệnh đang ngoài cơn gout cấp và bác sĩ dự định bắt đầu liệu pháp hạ acid uric máu dài hạn.", "labs": {"headers": ["Chỉ số", "Kết quả", "Ý nghĩa lâm sàng"], "rows": [["Acid uric máu", "9,6 mg/dL", "Mục tiêu < 6 mg/dL (EULAR < 5 mg/dL do có tophi)"], ["CrCl ước tính", "26 mL/phút", "Suy thận nặng (< 30 mL/phút)"], ["Xét nghiệm HLA-B*58:01", "Âm tính", "Đã sàng lọc trước khi khởi trị allopurinol"], ["Bệnh đồng mắc", "Bệnh mạch vành, THA, BTM gđ 4", "Cân nhắc tương tác & an toàn tim mạch/thận"]]}}}, "questions": [{"id": 1, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 25 – Thuốc hạ acid uric máu", "stem": "Thuốc điều trị tăng acid uric máu nào sau đây làm tăng đào thải acid uric tại ống lượn gần thông qua cơ chế ức chế protein vận chuyển acid uric 1 (URAT1)?", "options": ["Benzbromaron", "Allopurinol", "Febuxostat", "Naproxen"], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 – Benzbromazon]", "hint": "Phân biệt nhóm ức chế xanthin oxidase (giảm sản xuất) với nhóm tăng đào thải qua URAT1.", "explain": "Benzbromaron (tên trong giáo trình là benzbromazon) gây tăng đào thải acid uric tại ống lượn gần thông qua cơ chế ức chế protein vận chuyển acid uric 1 (URAT1). Allopurinol và febuxostat thuộc nhóm ức chế xanthin oxidase (XOI) giúp giảm sản xuất acid uric; naproxen là thuốc kháng viêm không steroid (NSAID) dùng cắt cơn gout cấp, không có tác dụng hạ acid uric máu."}, {"id": 2, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 25 – Điều trị gout cấp (Tránh dùng)", "stem": "Theo UpToDate 2026 (Bảng 25.4), người bệnh điều trị gout cấp cần TRÁNH SỬ DỤNG glucocorticoid tiêm trong khớp nếu: Có hơn 2 khớp bị ảnh hưởng.", "options": ["Đúng", "Sai"], "correct": 0, "source": "[Bài 25 Gout | Bảng 25.4 – Glucocorticoid tiêm trong khớp]", "hint": "Tiêm trong khớp chỉ thuận lợi khi tổn thương khu trú ở 1–2 khớp lớn.", "explain": "Đúng. Theo Bảng 25.4 (UpToDate 2026), cần cân nhắc tránh dùng glucocorticoid tiêm trong khớp khi có hơn 2 khớp bị ảnh hưởng, khớp bị ảnh hưởng không phù hợp để tiêm (khớp nhỏ bàn tay/bàn chân), không tiếp cận kịp thời trong 24 giờ với nhân viên y tế có chuyên môn, hoặc nghi ngờ nhiễm trùng khớp."}, {"id": 3, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 25 – Điều kiện điều trị tăng acid uric máu", "stem": "Theo ACR 2020 và EULAR 2016, trường hợp nào sau đây có thể CÂN NHẮC điều trị bằng thuốc hạ acid uric máu?", "options": ["Người bệnh xuất hiện cơn gout cấp đầu tiên, nồng độ acid uric máu 9,8 mg/dL.", "Người bệnh thận mạn giai đoạn 3 và có nồng độ acid uric máu 9,5 mg/dL.", "Người bệnh tăng acid uric máu đơn thuần, nồng độ acid uric máu 10 mg/dL.", "Người bệnh có cơn gout cấp đầu tiên kèm đái tháo đường kiểm soát kém."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 – Điều trị dùng thuốc]", "hint": "Tăng acid uric máu không triệu chứng không dùng thuốc; chỉ cân nhắc từ cơn gout cấp đầu tiên khi kèm yếu tố nguy cơ đặc hiệu.", "explain": "Người bệnh xuất hiện cơn gout cấp lần đầu tiên kèm nồng độ acid uric máu > 9 mg/dL (ở đây là 9,8 mg/dL), hoặc kèm bệnh thận mạn giai đoạn ≥ 3, hoặc tiền sử sỏi thận được khuyến cáo cân nhắc dùng thuốc hạ acid uric máu. Tăng acid uric máu đơn thuần (kể cả 10 mg/dL hay ở người bệnh thận mạn giai đoạn 3 nhưng chưa từng có triệu chứng gout) không có chỉ định điều trị bằng thuốc; đái tháo đường kiểm soát kém không nằm trong tiêu chí cân nhắc khởi trị sớm của ACR/EULAR."}, {"id": 4, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 25 – Điều trị dự phòng viêm", "stem": "Đâu là thuốc đầu tay trong điều trị dự phòng viêm khi bắt đầu điều trị bằng thuốc làm giảm acid uric máu?", "options": ["Colchicin liều thấp", "Naproxen liều cao", "Allopurinol liều thấp", "Febuxostat liều thấp"], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 & 4.4.2 – Điều trị dự phòng viêm]", "hint": "Thuốc kháng viêm liều thấp được ưu tiên hàng đầu để ngừa bùng phát cơn gout cấp khi khởi trị hạ acid uric.", "explain": "Colchicin liều thấp (0,5–0,6 mg x 1–2 lần/ngày hoặc 0,3 mg/ngày khi suy thận) là lựa chọn đầu tay trong điều trị dự phòng viêm; nếu không dung nạp có thể dùng NSAID liều thấp (như naproxen 250 mg x 2 lần/ngày kèm omeprazol, không dùng liều cao) hoặc glucocorticoid uống liều thấp. Allopurinol và febuxostat là thuốc hạ acid uric máu, không phải thuốc dự phòng viêm."}, {"id": 5, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 25 – Điều trị không dùng thuốc", "stem": "Loại thức uống nào sau đây cần được hạn chế hoặc ngưng sử dụng ở người bệnh gout?", "options": ["Bia và các loại đồ uống có hàm lượng fructose cao.", "Nước lọc và các loại nước khoáng không chứa đường.", "Sữa ít béo và các loại yogurt không bổ sung đường.", "Cà phê không đường và các loại trà không chứa caffein."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.1 – Điều trị không dùng thuốc]", "hint": "Thức uống nào vừa làm giảm đào thải acid uric vừa tăng thoái giáng purin?", "explain": "Người bệnh gout cần hạn chế hoặc ngưng sử dụng các thức uống có cồn (đặc biệt là bia) và đồ uống có hàm lượng fructose cao. Ngược lại, uống đủ nước, các sản phẩm sữa hoặc yogurt ít chất béo và cà phê được ghi nhận có thể có lợi trong bệnh gout và tăng acid uric máu."}, {"id": 6, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B201)", "topic": "Bài 25 – Điều trị gout cấp (NSAID)", "stem": "Nhóm thuốc nào sau đây kiểm soát cơn gout cấp nhờ cơ chế ức chế enzym cyclooxygenase (COX) và làm giảm tổng hợp prostaglandin?", "options": ["Thuốc kháng viêm không steroid (NSAID)", "Colchicin đường uống", "Chất ức chế interleukin-1 (IL-1)", "Hormon vỏ thượng thận (ACTH)"], "correct": 0, "source": "[Bài 25 Gout | Mục 4.2.2 – Thuốc kháng viêm không steroid]", "hint": "Nhớ lại cơ chế kháng viêm kinh điển của nhóm thuốc ức chế tổng hợp prostaglandin.", "explain": "Thuốc kháng viêm không steroid (NSAID) giảm viêm và giảm đau nhanh trong cơn gout cấp thông qua ức chế cyclooxygenase (COX) và làm giảm tổng hợp prostaglandin. Colchicin gắn với tubulin ức chế tạo vi ống của bạch cầu trung tính; chất ức chế IL-1 chẹn cytokine tiền viêm IL-1; ACTH kích thích vỏ thượng thận tiết cortisol và corticosteron."}, {"id": 7, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B201)", "topic": "Bài 25 – Điều trị gout cấp (Tránh dùng)", "stem": "Theo UpToDate 2026 (Bảng 25.4), cần cân nhắc tránh sử dụng thuốc kháng viêm không steroid (NSAID) trong điều trị gout cấp khi người bệnh có độ lọc cầu thận ước tính eGFR ≥ 60 mL/phút/1,73 m².", "options": ["Đúng", "Sai"], "correct": 1, "source": "[Bài 25 Gout | Bảng 25.4 – Thuốc chống viêm không steroid]", "hint": "Chú ý kỹ chiều của dấu bất đẳng thức đối với ngưỡng eGFR 60 mL/phút/1,73 m².", "explain": "Sai. Theo Bảng 25.4 (UpToDate 2026), ngưỡng độ lọc cầu thận cần cân nhắc tránh sử dụng NSAID là eGFR < 60 mL/phút/1,73 m² (suy giảm chức năng thận), không phải eGFR ≥ 60 mL/phút/1,73 m²."}, {"id": 8, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B302)", "topic": "Bài 25 – Điều trị gout cấp (Tránh dùng)", "stem": "Theo UpToDate 2026 (Bảng 25.4), tăng kali máu là một trong các trường hợp cần cân nhắc tránh sử dụng thuốc kháng viêm không steroid (NSAID) trong điều trị cơn gout cấp.", "options": ["Đúng", "Sai"], "correct": 0, "source": "[Bài 25 Gout | Bảng 25.4 – Thuốc chống viêm không steroid]", "hint": "Kiểm tra danh sách các chống chỉ định/cần tránh dùng của NSAID trên thận và điện giải.", "explain": "Đúng. Bảng 25.4 liệt kê rõ các trường hợp cần cân nhắc tránh dùng NSAID gồm: eGFR < 60 mL/phút/1,73 m², tăng kali máu, loét dạ dày/tá tràng, tăng huyết áp kiểm soát kém, suy tim mức độ trung bình–nặng hoặc mất bù, xơ gan, đang dùng thuốc chống đông và tiền sử dị ứng/không dung nạp NSAID."}, {"id": 9, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B302)", "topic": "Bài 25 – Điều trị gout cấp (NSAID)", "stem": "Nhóm thuốc điều trị cơn gout cấp nào sau đây cần đánh giá nguy cơ tác dụng không mong muốn chủ yếu trên đường tiêu hóa (khó tiêu, viêm/loét dạ dày), thận và tim mạch trước khi chỉ định?", "options": ["Thuốc kháng viêm không steroid (NSAID)", "Colchicin đường uống", "Chất ức chế interleukin-1 (IL-1)", "Glucocorticoid tiêm trong khớp"], "correct": 0, "source": "[Bài 25 Gout | Mục 4.2.2 – Thuốc kháng viêm không steroid]", "hint": "Nhóm thuốc nào có bộ ba nguy cơ kinh điển trên tiêu hóa (loét dạ dày), thận và tim mạch?", "explain": "Trước khi sử dụng NSAID, người bệnh cần được đánh giá nguy cơ TDKMM chủ yếu trên đường tiêu hóa (khó tiêu, viêm/loét dạ dày), thận (suy giảm chức năng thận) và tim mạch; có thể phối hợp thuốc ức chế bơm proton (PPI) ở đối tượng phù hợp. Colchicin nổi bật với TDKMM tiêu chảy/buồn nôn, độc tính cơ và ức chế tủy xương; glucocorticoid tiêm trong khớp ít gây TDKMM toàn thân."}, {"id": 10, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B201 & B302)", "topic": "Bài 25 – Mục tiêu điều trị tăng acid uric máu", "stem": "Theo khuyến cáo của EULAR, nồng độ acid uric máu mục tiêu đối với những trường hợp gout nặng (như có hạt tophi, cơn gout cấp thường xuyên hay bệnh khớp mạn tính) là bao nhiêu?", "options": ["Dưới 5 mg/dL (300 μmol/L)", "Dưới 6 mg/dL (360 μmol/L)", "Dưới 3 mg/dL (180 μmol/L)", "Dưới 7 mg/dL (420 μmol/L)"], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 – Điều trị dùng thuốc]", "hint": "Phân biệt mục tiêu chung cho mọi trường hợp gout với mục tiêu chặt hơn của EULAR cho gout nặng.", "explain": "Mục tiêu chung trong tất cả các trường hợp là dưới 6 mg/dL (360 μmol/L), nhưng theo EULAR có thể đặt mục tiêu chặt hơn là dưới 5 mg/dL (300 μmol/L) ở các trường hợp gout nặng (có hạt tophi, cơn gout cấp thường xuyên, bệnh khớp mạn tính). Lưu ý không khuyến cáo hạ thấp nồng độ acid uric máu dưới 3 mg/dL trong thời gian dài."}, {"id": 11, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B201 & B302)", "topic": "Bài 25 – Điều kiện điều trị tăng acid uric máu", "stem": "Theo khuyến cáo của ACR 2020 và EULAR 2016, trường hợp nào sau đây thuộc chỉ định BẮT ĐẦU (khuyến cáo mạnh) điều trị bằng thuốc làm giảm acid uric máu?", "options": ["Người bệnh có dấu hiệu tổn thương khớp do gout trên hình ảnh học.", "Người bệnh tăng acid uric máu đơn thuần không triệu chứng mức 8,5 mg/dL.", "Người bệnh mới có 1 cơn gout cấp đầu tiên, chức năng thận bình thường.", "Người bệnh có tiền sử nhiều hơn 1 cơn nhưng tần suất dưới 2 cơn/năm."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 – Điều trị dùng thuốc]", "hint": "Nhớ 3 tiêu chí bắt buộc khởi trị: tophi dưới da, tổn thương khớp trên hình ảnh học, hoặc ≥ 2 cơn/năm.", "explain": "ACR 2020 và EULAR 2016 khuyến cáo bắt đầu điều trị bằng thuốc hạ acid uric máu khi người bệnh có ít nhất một trong 3 dấu hiệu: xuất hiện hạt tophi dưới da, có dấu hiệu tổn thương khớp do gout trên hình ảnh học, hoặc có từ 2 cơn gout cấp trở lên trong một năm. Trường hợp có tiền sử nhiều hơn 1 cơn nhưng tần suất trung bình dưới 2 cơn/năm chỉ ở mức 'nên được điều trị nhưng không bắt buộc'; tăng acid uric máu không triệu chứng không cần dùng thuốc."}, {"id": 12, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B302)", "topic": "Bài 25 – Điều trị không dùng thuốc", "stem": "Nhóm thực phẩm nào sau đây KHÔNG cần hạn chế thường quy ở người bệnh gout dù có hàm lượng purin tương đối cao?", "options": ["Các loại đậu và rau xanh", "Thịt đỏ và nội tạng động vật", "Hải sản có vỏ và cá biển", "Đồ uống có đường fructose cao"], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.1 – Điều trị không dùng thuốc]", "hint": "Bằng chứng dịch tễ học phân biệt rõ giữa purin nguồn gốc động vật và thực vật.", "explain": "Một số loại đậu và rau xanh có hàm lượng purin tương đối cao; tuy nhiên, bằng chứng dịch tễ học cho thấy purin từ thực vật không liên quan rõ ràng với tăng nguy cơ gout như purin từ thịt đỏ và hải sản, vì vậy không cần hạn chế thường quy các thực phẩm này. Thịt đỏ, hải sản và thực phẩm/đồ uống giàu fructose vẫn là các yếu tố cần hạn chế."}, {"id": 13, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2", "topic": "Bài 25 – Điều trị gout cấp (Tránh dùng)", "stem": "Theo UpToDate 2026 (Bảng 25.4), không nên sử dụng glucocorticoid tiêm trong khớp khi nghi ngờ người bệnh đang có nhiễm trùng khớp.", "options": ["Đúng", "Sai"], "correct": 0, "source": "[Bài 25 Gout | Mục 4.2.2 & Bảng 25.4 – Glucocorticoid]", "hint": "Trước khi tiêm corticoid nội khớp luôn phải loại trừ tình trạng nhiễm trùng tại khớp.", "explain": "Đúng. Dịch khớp lấy được trước khi làm thủ thuật tiêm glucocorticoid nội khớp cần được kiểm tra tình trạng nhiễm trùng và tinh thể urat; chỉ chỉ định glucocorticoid IA khi thấy tinh thể urat và không có dấu hiệu nhiễm trùng. Bảng 25.4 cũng xếp 'Nghi ngờ nhiễm trùng khớp' vào nhóm cần tránh tiêm trong khớp."}, {"id": 14, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 26 – Tác nhân gây bệnh VPCĐ", "stem": "Tác nhân vi khuẩn ĐIỂN HÌNH thường gặp trong viêm phổi cộng đồng (VPCĐ) là:", "options": ["Moraxella catarrhalis", "Bordetella pertussis", "Proteus mirabilis", "Mycoplasma pneumoniae"], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.1.1 – Các tác nhân vi khuẩn gây CAP thường gặp]", "hint": "Nhớ bộ 4 vi khuẩn điển hình thường gặp đầu bảng trong CAP.", "explain": "Các vi khuẩn điển hình gây CAP thường gặp gồm: Streptococcus pneumoniae, Staphylococcus aureus, Haemophilus influenzae và Moraxella catarrhalis (ngoài ra có thể gặp trực khuẩn Gram âm như P. aeruginosa, bộ Enterobacterales). Mycoplasma pneumoniae thuộc nhóm vi khuẩn không điển hình; Bordetella pertussis và Proteus mirabilis không phải tác nhân điển hình thường gặp hàng đầu."}, {"id": 15, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B201)", "topic": "Bài 26 – Tác nhân gây bệnh VPCĐ", "stem": "Vi khuẩn nào sau đây thuộc nhóm vi khuẩn KHÔNG ĐIỂN HÌNH gây viêm phổi cộng đồng?", "options": ["Legionella pneumophila", "Streptococcus pneumoniae", "Haemophilus influenzae", "Staphylococcus aureus"], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.1.1 – Các tác nhân vi khuẩn gây CAP thường gặp]", "hint": "Bộ 3 vi khuẩn không điển hình có cấu trúc thành tế bào đặc biệt không nhuộm Gram thường quy được.", "explain": "Nhóm vi khuẩn không điển hình gây CAP gồm 3 đại diện: Legionella pneumophila, Chlamydia pneumoniae và Mycoplasma pneumoniae. Streptococcus pneumoniae, Haemophilus influenzae và Staphylococcus aureus đều thuộc nhóm vi khuẩn điển hình."}, {"id": 16, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 26 – Thang điểm CURB-65", "stem": "Tiêu chí nào sau đây được tính là 'Có' (1 điểm) trong thang điểm CURB-65 của Hội Lồng ngực Anh?", "options": ["Nhịp thở ≥ 30 lần/phút", "Tuổi > 65", "BUN > 7 mg/dL", "Huyết áp tâm thu ≥ 120 mmHg"], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.4.1 & Bảng 26.6 – Thang điểm CURB-65]", "hint": "Cẩn thận bẫy đơn vị (mg/dL vs mmol/L) và dấu lớn hơn (> vs ≥) trong CURB-65.", "explain": "Trong Bảng 26.6, tiêu chí R (Respiratory rate) được tính 1 điểm khi nhịp thở ≥ 30 lần/phút. Các phương án còn lại đều gài bẫy chính xác từng ký hiệu: tuổi phải là ≥ 65 (không phải > 65); BUN phải > 19 mg/dL hoặc ure máu > 7 mmol/L (không phải BUN > 7 mg/dL); huyết áp phải là HATT < 90 mmHg hoặc HATTr ≤ 60 mmHg."}, {"id": 17, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (Đề 317)", "topic": "Bài 26 – Thang điểm CURB-65", "stem": "Một người bệnh viêm phổi cộng đồng 60 tuổi, tiếp xúc tỉnh táo, nhịp thở 30 lần/phút, huyết áp 90/65 mmHg và BUN 19 mg/dL. Tổng điểm CURB-65 của người bệnh là bao nhiêu?", "options": ["1 điểm", "0 điểm", "2 điểm", "3 điểm"], "correct": 0, "source": "[Bài 26 Viêm phổi | Bảng 26.6 – Thang điểm CURB-65]", "hint": "Kiểm tra chặt chẽ từng giá trị biên: BUN > 19, nhịp thở ≥ 30, HATT < 90 hoặc HATTr ≤ 60.", "explain": "Đối chiếu từng tiêu chí của Bảng 26.6: (C) Tỉnh táo = 0 điểm; (U) BUN = 19 mg/dL không vượt ngưỡng > 19 mg/dL = 0 điểm; (R) Nhịp thở = 30 lần/phút đạt ngưỡng ≥ 30 lần/phút = 1 điểm; (B) Huyết áp 90/65 mmHg không thỏa HATT < 90 mmHg hay HATTr ≤ 60 mmHg = 0 điểm; (65) 60 tuổi chưa đạt ≥ 65 = 0 điểm. Tổng điểm là 1 điểm."}, {"id": 18, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B302)", "topic": "Bài 26 – Lựa chọn kháng sinh VPCĐ", "stem": "Đối với người bệnh viêm phổi cộng đồng điều trị nội trú không nặng (CURB-65: 2 điểm), kháng sinh đường tiêm truyền nào sau đây có thể sử dụng ĐƠN TRỊ theo phác đồ kinh nghiệm thường quy (Bảng 26.10)?", "options": ["Levofloxacin 500–750 mg/ngày (hoặc Moxifloxacin 400 mg/ngày)", "Ceftriaxon 1–2 g/ngày (hoặc Cefotaxim 1–2 g mỗi 8 giờ)", "Azithromycin 500 mg/ngày (hoặc Clarithromycin 500 mg x 2 lần/ngày)", "Amoxicillin/clavulanat 1,2 g mỗi 8 giờ (hoặc Ertapenem 1 g/ngày)"], "correct": 0, "source": "[Bài 26 Viêm phổi | Bảng 26.10 – Hướng dẫn lựa chọn kháng sinh trong điều trị CAP]", "hint": "Nhóm kháng sinh nào phủ được cả vi khuẩn điển hình lẫn không điển hình để dùng đơn trị ở BN nội trú không nặng?", "explain": "Theo Bảng 26.10, phác đồ kinh nghiệm thường quy cho người bệnh nội trú CAP không nặng (CURB-65 = 2 điểm) gồm hai lựa chọn: phối hợp (β-lactam ± ức chế β-lactamase + Macrolid) HOẶC đơn trị fluoroquinolon hô hấp (Levofloxacin 500–750 mg/ngày hoặc Moxifloxacin 400 mg/ngày). Ceftriaxon, amoxicillin/clavulanat hay macrolid không được khuyến cáo dùng đơn trị ở bệnh nhân CAP nội trú."}, {"id": 19, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 26 – Chuyển đổi kháng sinh IV sang PO", "stem": "Người bệnh đang điều trị Cefepim (hoặc Ceftazidim) đường tĩnh mạch cho tình trạng VPCĐ và đã đủ điều kiện chuyển sang đường uống. Theo Slide 41 (QĐ 4815/QĐ-BYT 2020), dược sĩ gợi ý lựa chọn kháng sinh đường uống nào thay thế?", "options": ["Ciprofloxacin", "Amoxicillin/clavulanat", "Ampicillin/sulbactam", "Moxifloxacin"], "correct": 0, "source": "[Slide Viêm phổi Elearning | Slide 41 – Lựa chọn kháng sinh đường uống thế đường tiêm]", "hint": "Cefepim/Ceftazidim có phổ kháng Pseudomonas; thuốc uống thay thế cần giữ hoạt tính trên Pseudomonas.", "explain": "Theo Slide 41 (gợi ý theo QĐ 4815/QĐ-BYT 2020), khi chuyển từ Ceftazidim hoặc Cefepim (2 g mỗi 8 giờ) đường tĩnh mạch sang đường uống, lựa chọn phù hợp là Ciprofloxacin 750 mg mỗi 12 giờ HOẶC Levofloxacin 500 mg mỗi 12 giờ / 750 mg mỗi 24 giờ. Amoxicillin/clavulanat và moxifloxacin không có hoạt tính kháng Pseudomonas; ampicillin/sulbactam là dạng tiêm truyền."}, {"id": 20, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 26 – Lựa chọn kháng sinh VPCĐ (Pseudomonas)", "stem": "Người bệnh VPCĐ điều trị nội trú nặng (CURB-65: 3–5 điểm), từng phân lập Pseudomonas aeruginosa trước đây. Phác đồ kháng sinh kinh nghiệm nào sau đây phù hợp theo Bảng 26.11?", "options": ["Ceftazidim VÀ ciprofloxacin", "Ceftazidim VÀ moxifloxacin", "Ceftriaxon VÀ moxifloxacin", "Ceftriaxon VÀ clarithromycin"], "correct": 0, "source": "[Bài 26 Viêm phổi | Bảng 26.11 – Điều trị CAP nội trú có yếu tố liên quan MRSA/Pseudomonas]", "hint": "Cần phối hợp β-lactam kháng Pseudomonas với fluoroquinolon cũng có tác dụng kháng Pseudomonas.", "explain": "Theo Bảng 26.11, phác đồ nghi ngờ nhiễm P. aeruginosa gồm một β-lactam kháng phế cầu và kháng Pseudomonas (Piperacillin/tazobactam, Ceftazidim, Cefepim, Imipenem hoặc Meropenem) phối hợp với Fluoroquinolon kháng Pseudomonas (Ciprofloxacin 400 mg/ngày hoặc Levofloxacin 750 mg/ngày) — hoặc phối hợp với Aminoglycosid + Macrolid. Ceftriaxon và moxifloxacin đều không có hoạt tính kháng Pseudomonas aeruginosa."}, {"id": 21, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (B317)", "topic": "Bài 26 – Lựa chọn kháng sinh VPCĐ (Pseudomonas)", "stem": "Kháng sinh nào sau đây thuộc nhóm aminoglycosid được đề cập trong phác đồ phối hợp điều trị VPCĐ nghi ngờ nhiễm Pseudomonas aeruginosa (Bảng 26.11)?", "options": ["Tobramycin", "Doxycyclin", "Clindamycin", "Daptomycin"], "correct": 0, "source": "[Bài 26 Viêm phổi | Bảng 26.11 – Nghi ngờ nhiễm Pseudomonas]", "hint": "Nhớ bộ 3 aminoglycosid tiêm truyền dùng trong phác đồ kháng Pseudomonas.", "explain": "Bảng 26.11 liệt kê 3 kháng sinh nhóm aminoglycosid dùng phối hợp trong phác đồ kháng Pseudomonas là Amikacin (15–20 mg/kg/24h), Gentamicin (5–7 mg/kg/24h) và Tobramycin (5–7 mg/kg/24h). Doxycyclin thuộc nhóm tetracyclin, clindamycin thuộc nhóm lincosamid, và daptomycin thuộc nhóm lipopeptid."}, {"id": 22, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Chiều T2 (Đề 317) & Sáng T2 (B302)", "topic": "Bài 26 – Lựa chọn kháng sinh VPCĐ", "stem": "Kháng sinh nào sau đây có phổ tác động bao phủ đồng thời vi khuẩn Gram dương (kể cả phế cầu), vi khuẩn Gram âm và vi khuẩn không điển hình (nội bào) trong điều trị VPCĐ?", "options": ["Levofloxacin", "Clarithromycin", "Ceftriaxon", "Daptomycin"], "correct": 0, "source": "[Bài 26 Viêm phổi | Bảng 26.10 & Mục 3.5.3]", "hint": "Đây chính là lý do kháng sinh này có thể dùng đơn trị ở BN CAP nội trú không nặng.", "explain": "Levofloxacin là fluoroquinolon hô hấp có phổ rộng bao phủ cả vi khuẩn Gram dương (phế cầu), Gram âm và các tác nhân không điển hình (nội bào như Legionella, Mycoplasma, Chlamydia). Ceftriaxon không tác động lên vi khuẩn không điển hình nội bào; clarithromycin yếu trên nhiều trực khuẩn Gram âm; daptomycin chỉ tác động trên Gram dương và không dùng cho viêm phổi."}, {"id": 23, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B302)", "topic": "Bài 26 – Yếu tố nguy cơ tác nhân gây CAP", "stem": "Theo Bảng 26.3, yếu tố nguy cơ nào sau đây liên quan đến nhiễm Staphylococcus aureus nhạy methicillin (MSSA) trong viêm phổi cộng đồng?", "options": ["Người tiêm chích ma túy", "Bệnh cấu trúc phổi như giãn phế quản", "COPD nặng có chỉ số FEV1 < 30%", "Tiền sử từng nhiễm Pseudomonas aeruginosa"], "correct": 0, "source": "[Bài 26 Viêm phổi | Bảng 26.3 – Các yếu tố nguy cơ nhiễm tác nhân gây CAP]", "hint": "Phân biệt yếu tố nguy cơ đặc trưng của S. aureus (MSSA) với P. aeruginosa trong Bảng 26.3.", "explain": "Theo Bảng 26.3, các yếu tố nguy cơ nhiễm S. aureus (MSSA) gồm: COPD, ung thư phổi, bệnh xơ nang; bệnh nội khoa mạn tính (đái tháo đường, suy thận); nhiễm virus cúm, sởi; người tiêm chích ma túy; thuyên tắc huyết khối trong viêm nội tâm mạc nhiễm khuẩn. Giãn phế quản, COPD nặng (FEV1 < 30%) và tiền sử nhiễm P. aeruginosa là các yếu tố nguy cơ đặc trưng của Pseudomonas aeruginosa."}, {"id": 24, "type": "single", "is_real_exam": true, "real_exam_ref": "Pretest TTDLS Buổi 3 – Sáng T2 (B201 & B302)", "topic": "Bài 26 – Nguyên tắc sử dụng kháng sinh VPCĐ", "stem": "Theo mục 3.5.2 (Giáo trình Bài 26), người bệnh viêm phổi cộng đồng chỉ có thể NGƯNG kháng sinh điều trị (sau khi đạt thời gian tối thiểu) khi thỏa mãn điều kiện nào sau đây?", "options": ["Không sốt trong vòng 48–72 giờ và không có quá 1 yếu tố bất ổn trên lâm sàng.", "Hết sốt trong vòng 24 giờ và hình ảnh bất thường trên X-quang phổi đã biến mất.", "Hết sốt 2 lần cách nhau 8 giờ và người bệnh có khả năng ăn uống bình thường.", "Cải thiện hoàn toàn triệu chứng ho khạc đàm và công thức bạch cầu về bình thường."], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.5.2 – Thời gian điều trị]", "hint": "Đừng nhầm giữa điều kiện 'chuyển từ tiêm sang uống' với điều kiện 'ngưng kháng sinh'.", "explain": "Theo mục 3.5.2, người bệnh phải không sốt trong vòng 48–72 giờ và không có quá 1 yếu tố cho thấy sự không ổn định trên lâm sàng mới có thể ngưng kháng sinh điều trị (sau thời gian tối thiểu ≥ 5 ngày, hoặc 3–5 ngày theo ATS nếu CAP không nặng ổn định sớm). Hết sốt 2 lần cách 8 giờ kèm cải thiện ho, khó thở và uống được là điều kiện chuyển sang kháng sinh đường uống; bất thường trên X-quang phổi cải thiện rất chậm (4 đến ≥ 12 tuần) nên không dùng để quyết định ngưng thuốc."}, {"id": 25, "type": "single", "case_id": "case_posttest_vp", "is_real_exam": true, "real_exam_ref": "Posttest TTDLS Buổi 3 – Sáng T2 (Case Viêm phổi)", "topic": "Bài 26 – Thang điểm CURB-65", "stem": "Dựa trên hồ sơ bệnh án, tổng điểm CURB-65 của người bệnh là bao nhiêu và hướng phân tầng điều trị phù hợp nhất là gì?", "options": ["4 điểm – Nhập viện điều trị nội trú và đánh giá điều trị tại ICU.", "3 điểm – Nhập viện điều trị nội trú thường quy, chưa cần đánh giá ICU.", "2 điểm – Điều trị nội trú ngắn hạn hoặc điều trị ngoại trú có kiểm soát.", "5 điểm – Nhập ICU ngay do đáp ứng đủ toàn bộ 5 tiêu chí CURB-65."], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.4.1 & Bảng 26.6 – Thang điểm CURB-65]", "hint": "Đếm chính xác từng tiêu chí C-U-R-B-65 trong bảng thông số của bệnh nhân.", "clues": ["68 tuổi", "tiếp xúc tỉnh táo", "32 lần/phút", "85/55 mmHg", "24 mg/dL"], "explain": "Người bệnh đạt 4/5 tiêu chí CURB-65: Tuổi 68 (≥ 65: +1), BUN 24 mg/dL (> 19 mg/dL: +1), Nhịp thở 32 lần/phút (≥ 30: +1), Huyết áp 85/55 mmHg (HATT < 90 và HATTr ≤ 60: +1); tiếp xúc tỉnh táo nên C = 0 điểm. Theo mục 3.4.1, nhóm 3 (3–5 điểm) chỉ định điều trị nội trú, trong đó điểm CURB-65 từ 4–5 được chỉ định đánh giá điều trị tại ICU."}, {"id": 26, "type": "single", "case_id": "case_posttest_vp", "is_real_exam": true, "real_exam_ref": "Posttest TTDLS Buổi 3 – Sáng T2 (Case Viêm phổi)", "topic": "Bài 26 – Lựa chọn kháng sinh VPCĐ (Pseudomonas & MRSA)", "stem": "Với dữ kiện người bệnh vừa có tiền sử phân lập P. aeruginosa (9 tháng trước) vừa có tiền sử phân lập MRSA (6 tháng trước), phác đồ kháng sinh kinh nghiệm ban đầu nào sau đây là hợp lý nhất theo Bảng 26.11?", "options": ["Piperacillin/tazobactam + Levofloxacin + Vancomycin, kèm cấy bệnh phẩm và PCR phết mũi.", "Piperacillin/tazobactam + Levofloxacin đơn thuần, chỉ thêm Vancomycin khi cấy đàm dương tính.", "Ceftriaxon + Azithromycin + Vancomycin, kèm cấy bệnh phẩm để đánh giá xuống thang sau 48 giờ.", "Meropenem + Moxifloxacin + Linezolid, không cần làm xét nghiệm vi sinh trước khi truyền thuốc."], "correct": 0, "source": "[Bài 26 Viêm phổi | Bảng 26.11 – CAP nội trú có yếu tố MRSA và Pseudomonas]", "hint": "Bệnh nhân có ĐỒNG THỜI tiền sử phân lập cả P. aeruginosa và MRSA trên nền CAP nặng (CURB-65 = 4).", "clues": ["Pseudomonas aeruginosa", "MRSA", "85/55 mmHg"], "explain": "Theo Bảng 26.11, người bệnh đã phân lập được P. aeruginosa trước đây bắt buộc phải dùng phác đồ bao phủ P. aeruginosa (ví dụ β-lactam kháng Pseudomonas như Piperacillin/tazobactam phối hợp fluoroquinolon kháng Pseudomonas như Levofloxacin 750 mg/ngày), ĐỒNG THỜI đã phân lập được MRSA trước đây nên phải mở rộng thêm kháng sinh phủ MRSA (Vancomycin, Linezolid hoặc Teicoplanin), kèm cấy bệnh phẩm và/hoặc PCR phết mũi trước khi dùng kháng sinh để quyết định xuống thang. Không thể chỉ diệt Pseudomonas mà bỏ sót MRSA trên ca CAP nặng đã từng phân lập MRSA; Ceftriaxon không phủ Pseudomonas; Moxifloxacin không có hoạt tính trên Pseudomonas."}, {"id": 27, "type": "single", "case_id": "case_posttest_gout", "is_real_exam": true, "real_exam_ref": "Posttest TTDLS Buổi 3 – Chiều T2 (Case Gout)", "topic": "Bài 25 – Lựa chọn thuốc điều trị tăng acid uric máu", "stem": "Dù người bệnh KHÔNG có hạt tophi dưới da và KHÔNG có hình ảnh tổn thương khớp, nhưng có 2 cơn gout cấp trong 3 tháng gần nhất kèm acid uric máu 9,4 mg/dL. Hướng xử trí dài hạn nào sau đây là đúng theo ACR 2020 và EULAR 2016?", "options": ["Bắt buộc khởi trị thuốc hạ acid uric máu (đầu tay Allopurinol ≤ 100 mg/ngày) kèm thuốc dự phòng viêm.", "Chưa cần dùng thuốc hạ acid uric máu vì chưa có tổn thương khớp trên X-quang và chưa có hạt tophi.", "Khởi trị ngay Allopurinol 300 mg/ngày đơn độc, không cần dùng thêm thuốc kháng viêm dự phòng.", "Chỉ cần tư vấn thay đổi lối sống và hẹn kiểm tra lại nồng độ acid uric máu sau 6 tháng."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 & 4.4.2 – Điều trị tăng acid uric máu]", "hint": "Kiểm tra điều kiện tần suất cơn gout cấp/năm (≥ 2 cơn/năm) và nguyên tắc khởi trị Allopurinol.", "clues": ["2 cơn gout cấp trong vòng 3 tháng gần nhất", "9,4 mg/dL", "78 mL/phút/1,73 m²"], "explain": "Xuất hiện ≥ 2 cơn gout cấp trong 1 năm (ở đây là 2 cơn chỉ trong 3 tháng) đã thỏa chỉ định mạnh (bắt buộc) bắt đầu thuốc hạ acid uric máu mà không cần đợi có hạt tophi hay tổn thương khớp trên X-quang. Allopurinol là thuốc đầu tay với liều khởi đầu không quá 100 mg/ngày (không khởi đầu ngay 300 mg/ngày vì tăng nguy cơ hội chứng mẫn cảm AHS và bùng phát cơn gout cấp), và bắt buộc phối hợp điều trị dự phòng viêm (đầu tay colchicin liều thấp) trong 3–6 tháng."}, {"id": 28, "type": "single", "case_id": "case_posttest_gout", "is_real_exam": true, "real_exam_ref": "Posttest TTDLS Buổi 3 – Chiều T2 (Case Gout)", "topic": "Bài 25 – Điều trị dự phòng viêm & Thời điểm khởi trị", "stem": "Theo khuyến cáo của ACR 2020, thời điểm bắt đầu thuốc hạ acid uric máu và thời gian duy trì thuốc dự phòng viêm phù hợp cho người bệnh này là gì?", "options": ["Có thể bắt đầu ngay trong cơn gout cấp (sau khi đã dùng kháng viêm); dự phòng viêm 3–6 tháng sau khi hết cơn và đạt mục tiêu.", "Bắt buộc đợi ít nhất 4 tuần sau khi cơn gout cấp biến mất hoàn toàn; dự phòng viêm trong đúng 14 ngày đầu tiên.", "Bắt đầu ngay trước khi dùng thuốc cắt cơn gout cấp; ngưng thuốc dự phòng viêm ngay khi nồng độ acid uric giảm xuống < 6 mg/dL.", "Đợi đến khi cơn gout cấp tiếp theo tái phát mới bắt đầu; duy trì thuốc dự phòng viêm suốt đời song song với allopurinol."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 – Điều trị dự phòng viêm]", "hint": "ACR 2020 thay đổi quan niệm cũ về việc phải chờ hết cơn gout cấp mới được khởi trị hạ acid uric.", "clues": ["khởi phát từ 8 giờ trước", "2 cơn gout cấp trong vòng 3 tháng gần nhất"], "explain": "ACR 2020 khuyến cáo có điều kiện nên bắt đầu thuốc hạ acid uric máu ngay vào thời điểm người bệnh đang có cơn gout cấp (sau khi đã sử dụng thuốc kháng viêm thích hợp) hơn là đợi đến khi cơn gout cấp biến mất, vì không làm tăng độ nặng hay kéo dài thời gian cơn cấp. Điều trị dự phòng viêm cần duy trì từ lúc bắt đầu thuốc hạ acid uric máu đến từ 3 đến 6 tháng sau khi không còn cơn gout cấp và nồng độ acid uric máu đạt mục tiêu (trường hợp có hạt tophi có thể kéo dài ≥ 12 tháng)."}, {"id": 29, "type": "single", "is_real_exam": false, "topic": "Bài 25 – Triệu chứng lâm sàng gout cấp", "stem": "Phát biểu nào sau đây mô tả ĐÚNG nhất về đặc điểm triệu chứng lâm sàng của bệnh gout theo mục 3.1?", "options": ["Cơn gout cấp thường đạt đỉnh đau trong 6–12 giờ ở ngón chân cái; ở người cao tuổi có thể ảnh hưởng nhiều khớp ở bàn tay và cổ tay.", "Cơn gout cấp thường khởi phát âm ỉ trong 3–5 ngày ở khớp gối; ở người cao tuổi chỉ biểu hiện đơn khớp điển hình ở ngón chân cái.", "Cơn gout cấp luôn gây sốt cao trên 39°C kèm rét run; hạt tophi xuất hiện ngay từ cơn gout cấp đầu tiên ở khớp vai và cột sống.", "Cơn gout cấp hiếm khi gây sưng đỏ tại khớp mà chủ yếu gây cứng khớp buổi sáng kéo dài trên 1 giờ đối xứng hai bên bàn tay."], "correct": 0, "source": "[Bài 25 Gout | Mục 3.1 – Triệu chứng]", "hint": "Chú ý mốc thời gian đạt đỉnh đau (6–12 giờ) và sự khác biệt biểu hiện ở người cao tuổi.", "explain": "Bệnh gout thường gây viêm cấp một khớp với cường độ đau đạt đỉnh trong vòng 6–12 giờ, thường gặp nhất ở ngón chân cái (sưng to, đỏ, căng bóng, phù nề, có thể sốt nhẹ). Ở người cao tuổi, cơn gout cấp có thể không rõ ràng khi nhiều khớp bị ảnh hưởng, thường liên quan đến khớp ở bàn tay và cổ tay. Hạt tophi xuất hiện ở bệnh gout mạn (sụn vành tai, ngón tay, cổ tay, khuỷu tay, đầu gối, bàn chân)."}, {"id": 30, "type": "single", "is_real_exam": false, "topic": "Bài 25 – Điều trị gout cấp (NSAID & Opioid)", "stem": "Nhận định nào sau đây là ĐÚNG về các thuốc NSAID và thuốc giảm đau trong điều trị cơn gout cấp (Mục 4.2)?", "options": ["Naproxen, indomethacin và sulindac được FDA phê duyệt trị gout cấp; opioid ít có vai trò do không có đặc tính kháng viêm.", "Ibuprofen, celecoxib và etoricoxib là ba hoạt chất duy nhất được FDA phê duyệt; indomethacin được ưu tiên nhất vì ít TDKMM.", "NSAID chỉ phát huy hiệu quả tối đa khi dùng sau 48 giờ kể từ lúc khởi phát; có thể thay thế bằng chườm lạnh đơn thuần.", "Thuốc giảm đau nhóm opioid là lựa chọn đầu tay thay thế NSAID ở người bệnh loét dạ dày vì giảm đau nhanh và an toàn."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.2.1 & 4.2.2 – Điều trị gout cấp]", "hint": "Nhớ 3 NSAID được FDA phê duyệt, nhược điểm của indomethacin và vai trò của opioid.", "explain": "FDA chỉ phê duyệt 3 NSAID cho chỉ định gout cấp là naproxen (500 mg x 2 lần/ngày), indomethacin (50 mg x 3 lần/ngày) và sulindac (200 mg x 2 lần/ngày); dù vậy các NSAID khác (ibuprofen, meloxicam, celecoxib, etoricoxib) vẫn có hiệu quả, còn indomethacin ít được chỉ định hơn vì nhiều TDKMM trên tiêu hóa, thận, TKTW. NSAID hiệu quả nhất khi dùng sớm trong vòng 24 giờ; điều trị không dùng thuốc (chườm lạnh, cố định khớp) chỉ đóng vai trò hỗ trợ; opioid ít có vai trò do không có đặc tính kháng viêm."}, {"id": 31, "type": "single", "is_real_exam": false, "topic": "Bài 25 – Điều trị gout cấp (Colchicin)", "stem": "Tại Việt Nam (viên colchicin hàm lượng 0,5 mg phổ biến), phác đồ dùng colchicin trong cơn gout cấp theo khuyến cáo của EULAR (Hình 25.7) là gì?", "options": ["Uống 1 mg trong vòng 12 giờ từ khi khởi phát, tiếp 0,5 mg sau 1 giờ; sau 12 giờ tiếp theo dùng 0,5 mg x 1–3 lần/ngày đến khi hết triệu chứng.", "Uống 1,2 mg ngay khi khởi phát, tiếp 0,6 mg sau 1 giờ; sau 12 giờ tiếp theo dùng 0,6 mg x 1–2 lần/ngày đến khi hết triệu chứng.", "Uống 0,5 mg mỗi 2 giờ liên tục cho đến khi người bệnh hết đau hoàn toàn hoặc xuất hiện triệu chứng tiêu chảy cấp.", "Uống 1 mg x 3 lần/ngày cố định trong 7 ngày liên tiếp, sau đó ngưng đột ngột mà không cần quan tâm thời điểm khởi phát."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.2.2 & Hình 25.7 – Colchicin]", "hint": "Phân biệt phác đồ ACR 2020 (viên 0,6 mg) với phác đồ EULAR (viên 0,5 mg).", "explain": "Theo EULAR (khi dùng viên hàm lượng 0,5 mg), khuyến cáo bắt đầu với 1 mg trong vòng 12 giờ từ khi khởi phát cơn gout cấp và tiếp tục 0,5 mg sau 1 giờ; sau 12 giờ tiếp theo bổ sung 0,5 mg x 1–3 lần/ngày cho đến khi hết triệu chứng. Liều 1,2 mg + 0,6 mg sau 1 giờ rồi 0,6 mg x 1–2 lần/ngày là phác đồ của ACR 2020 (dạng viên 0,6 mg)."}, {"id": 32, "type": "single", "is_real_exam": false, "topic": "Bài 25 – Điều trị gout cấp (Colchicin & Tương tác)", "stem": "Trường hợp nào sau đây KHÔNG NÊN sử dụng colchicin để điều trị cơn gout cấp theo mục 4.2.2 và Bảng 25.3–25.4?", "options": ["Người bệnh đang dùng colchicin dự phòng viêm và đã từng dùng colchicin trị gout cấp cách đây 10 ngày.", "Người bệnh có tiền sử loét dạ dày tá tràng, chức năng gan thận bình thường, khởi phát cơn gout cấp 6 giờ trước.", "Người bệnh suy giảm chức năng gan mức độ Child-Pugh C chưa từng dùng colchicin và không có thuốc thay thế.", "Người bệnh có eGFR 45 mL/phút/1,73 m², không dùng thuốc ức chế CYP3A4/P-gp, khởi phát cơn gout 8 giờ trước."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.2.2, Bảng 25.3 & Bảng 25.4 – Colchicin]", "hint": "Nhớ quy tắc khoảng cách tối thiểu 14 ngày ở người đang dùng colchicin dự phòng viêm.", "explain": "Nếu người bệnh đang dùng colchicin để dự phòng viêm và từng sử dụng colchicin điều trị gout cấp trong vòng 14 ngày (ở đây mới 10 ngày), khi cơn gout cấp tái phát KHÔNG nên dùng colchicin mà cần đổi sang NSAID hoặc glucocorticoid. Người bệnh loét dạ dày có chức năng gan thận bình thường vẫn dùng được colchicin; Child-Pugh C hoặc suy thận nhẹ–trung bình (eGFR 45) chưa chống chỉ định tuyệt đối nếu không có thuốc thay thế và không dùng kèm thuốc ức chế mạnh CYP3A4/P-gp."}, {"id": 33, "type": "single", "is_real_exam": false, "topic": "Bài 25 – Lựa chọn thuốc trong cơn gout cấp (Hình 25.8)", "stem": "Trong điều trị cơn gout cấp mức độ nặng ảnh hưởng nhiều khớp (Mục 4.4.1 & Hình 25.8), cặp phối hợp thuốc nào sau đây CẦN TRÁNH sử dụng?", "options": ["NSAID phối hợp với glucocorticoid toàn thân (đường uống)", "Colchicin phối hợp với thuốc kháng viêm không steroid (NSAID)", "Colchicin phối hợp với glucocorticoid đường uống", "Glucocorticoid tiêm trong khớp phối hợp với NSAID đường uống"], "correct": 0, "source": "[Bài 25 Gout | Mục 4.4.1 & Hình 25.8 – Lưu đồ điều trị cơn gout cấp]", "hint": "Cặp thuốc nào cộng hưởng gây tăng nguy cơ xuất huyết và loét đường tiêu hóa nghiêm trọng?", "explain": "Theo mục 4.4.1 và Hình 25.8, các phối hợp được phép dùng trong cơn gout cấp nặng gồm: Colchicin + NSAID, Colchicin + corticoid uống, hoặc Corticoid tiêm trong khớp + (NSAID / colchicin / corticoid uống). Cần TRÁNH phối hợp NSAID với glucocorticoid toàn thân vì làm tăng độc tính nghiêm trọng trên dạ dày."}, {"id": 34, "type": "single", "is_real_exam": false, "topic": "Bài 25 – Điều trị gout cấp (IL-1 & Glucocorticoid)", "stem": "Phát biểu nào sau đây là ĐÚNG về chất ức chế interleukin-1 (anakinra, canakinumab) và glucocorticoid đường uống trong cơn gout cấp?", "options": ["Chất ức chế IL-1 chống chỉ định khi người bệnh đang bị nhiễm trùng; theo EULAR 2016 liều prednisolon uống là 30–35 mg/ngày trong 3–5 ngày.", "Chất ức chế IL-1 là lựa chọn đầu tay ở người bệnh suy thận nặng; theo ACR 2012 liều prednison uống cố định 10 mg/ngày trong 14 ngày.", "Chất ức chế IL-1 được ưu tiên phối hợp thường quy với NSAID; glucocorticoid uống chống chỉ định tuyệt đối ở mọi người bệnh đái tháo đường.", "Corticotropin (ACTH) là lựa chọn đầu tay cho người bệnh ngoại trú nhờ bằng chứng lâm sàng vượt trội so với colchicin và NSAID."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.2.2 – Glucocorticoid, Chất ức chế IL-1, Corticotropin]", "hint": "Kiểm tra chống chỉ định của chất ức chế IL-1 và liều glucocorticoid theo EULAR 2016 vs ACR 2012.", "explain": "Chất ức chế IL-1 (anakinra, canakinumab) không phải lựa chọn đầu tay (do chi phí cao, ít kinh nghiệm) và CHỐNG CHỈ ĐỊNH trong trường hợp người bệnh đang bị nhiễm trùng. Liều glucocorticoid uống theo EULAR 2016 là tương đương prednisolon 30–35 mg/ngày trong 3–5 ngày (theo ACR 2012 là 0,5 mg/kg/ngày trong 5–10 ngày hoặc 2–5 ngày rồi giảm liều 7–10 ngày). Người bệnh đái tháo đường chỉ cần theo dõi chặt đường huyết (tránh dùng khi ĐTĐ kiểm soát kém); ACTH không phải lựa chọn đầu tay."}, {"id": 35, "type": "single", "is_real_exam": false, "topic": "Bài 25 – Điều trị không dùng thuốc (Vitamin C)", "stem": "Theo khuyến cáo của ACR năm 2020 (Mục 4.3.1), quan điểm về việc bổ sung vitamin C hỗ trợ điều trị bệnh gout là gì?", "options": ["Không ủng hộ bổ sung vitamin C vì chưa đủ bằng chứng hiệu quả trong hỗ trợ điều trị gout.", "Khuyến cáo mạnh bổ sung vitamin C liều 1.000 mg/ngày cho mọi người bệnh tăng acid uric máu.", "Chỉ khuyến cáo bổ sung vitamin C thay thế allopurinol ở người bệnh có tiền sử dị ứng thuốc.", "Chống chỉ định tuyệt đối vitamin C ở người bệnh gout vì làm tăng tổng hợp acid uric nội sinh."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.1 – Điều trị không dùng thuốc]", "hint": "Dù vitamin C được cho là có vai trò giảm acid uric máu, ACR 2020 kết luận thế nào về bằng chứng?", "explain": "Dù vitamin C được cho là có vai trò làm giảm nồng độ acid uric máu, ACR năm 2020 KHÔNG ủng hộ bổ sung vitamin C vì chưa đủ bằng chứng hiệu quả trong hỗ trợ điều trị gout. Các biện pháp không dùng thuốc được khuyến khích là chế độ ăn DASH hoặc Địa Trung Hải, giảm cân, hạn chế rượu bia/fructose/purin động vật và rà soát ngưng thuốc làm tăng acid uric máu."}, {"id": 36, "type": "single", "case_id": "case_gout_comorbid", "is_real_exam": false, "topic": "Bài 25 – Thuốc hạ acid uric máu (Allopurinol & Febuxostat)", "stem": "Dựa trên hồ sơ bệnh án của người bệnh (CrCl 26 mL/phút, HLA-B*58:01 âm tính, có bệnh mạch vành và hạt tophi), lựa chọn thuốc hạ acid uric máu và liều khởi đầu nào sau đây là phù hợp nhất?", "options": ["Allopurinol khởi đầu 50 mg/ngày (tăng mỗi 2–5 tuần đến khi đạt mục tiêu), kèm dự phòng viêm.", "Allopurinol khởi đầu 300 mg/ngày (liều chuẩn ở người trưởng thành), kèm dự phòng viêm.", "Febuxostat khởi đầu 40 mg/ngày vì người bệnh suy thận nặng không dùng được allopurinol.", "Probenecid khởi đầu 250 mg x 2 lần/ngày vì ít tương tác với thuốc tim mạch đang sử dụng."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 & Hình 25.9 – Allopurinol, Febuxostat, Probenecid]", "hint": "Chú ý 3 dữ kiện: CrCl < 30 mL/phút, HLA-B*58:01 âm tính, và tiền sử bệnh mạch vành.", "clues": ["26 mL/phút", "HLA-B*58:01", "Âm tính", "bệnh mạch vành ổn định", "hạt tophi"], "explain": "Allopurinol là thuốc đầu tay kể cả ở người bệnh thận mạn (và HLA-B*58:01 đã âm tính). Vì CrCl < 30 mL/phút (26 mL/phút), liều khởi đầu của allopurinol phải giảm còn 50 mg/ngày (thay vì ≤ 100 mg/ngày), sau đó tăng dần mỗi 2–5 tuần đến liều mục tiêu. Không chọn febuxostat vì người bệnh có bệnh mạch vành (febuxostat làm tăng nguy cơ tử vong tim mạch và tử vong do mọi nguyên nhân so với allopurinol); không chọn probenecid vì thuốc mất tác dụng và cần tránh khi CrCl ≤ 50 mL/phút."}, {"id": 37, "type": "single", "case_id": "case_gout_comorbid", "is_real_exam": false, "topic": "Bài 25 – Thuốc bệnh kèm & Điều chỉnh thuốc tăng acid uric", "stem": "Trong kế hoạch tối ưu hóa thuốc điều trị tăng huyết áp cho người bệnh này (đang dùng hydrochlorothiazid 25 mg/ngày), đề xuất nào của dược sĩ lâm sàng là hợp lý nhất?", "options": ["Cân nhắc ngưng hydrochlorothiazid và chuyển sang losartan (tối đa 50 mg/ngày) để vừa hạ áp vừa tăng thải acid uric.", "Giữ nguyên hydrochlorothiazid 25 mg/ngày và bổ sung thêm aspirin liều thấp 81 mg/ngày để hỗ trợ tăng thải acid uric.", "Đổi hydrochlorothiazid sang thuốc lợi tiểu quai furosemid vì lợi tiểu quai không ảnh hưởng đến bài tiết acid uric.", "Bổ sung fenofibrat thay cho statin đang dùng của bệnh mạch vành vì ACR 2020 khuyến cáo đổi sang fenofibrat."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.1 & 4.3.2 – Thuốc khác]", "hint": "Thuốc hạ áp nhóm chẹn thụ thể angiotensin II nào là đại diện duy nhất có tác dụng tăng thải acid uric?", "clues": ["hydrochlorothiazid 25 mg/ngày", "tăng huyết áp"], "explain": "Lợi tiểu thiazid (hydrochlorothiazid) làm tăng acid uric máu nên cần xem xét chuyển sang thuốc thay thế nếu có thể. Losartan là thuốc chẹn thụ thể angiotensin II (ARB) duy nhất có tác dụng tăng thải trừ acid uric và tăng pH nước tiểu (liều tối đa có tác dụng này là 50 mg/ngày), rất phù hợp ở BN gout kèm tăng huyết áp. Aspirin liều thấp (< 600 mg/ngày) và lợi tiểu quai đều làm tăng acid uric máu; ACR 2020 khuyến cáo KHÔNG nên đổi thuốc hạ cholesterol đang dùng hợp lý sang fenofibrat."}, {"id": 38, "type": "single", "case_id": "case_gout_comorbid", "is_real_exam": false, "topic": "Bài 25 – Chăm sóc dược (Theo dõi & Đánh giá)", "stem": "Theo mục 5.5 (Chăm sóc dược bệnh nhân gout), tần suất theo dõi nồng độ acid uric máu trong giai đoạn đang chỉnh liều allopurinol và sau khi bệnh gout đã được kiểm soát ổn định lần lượt là:", "options": ["Mỗi 2–5 tuần khi chỉnh liều; sau đó mỗi 6 tháng khi đã đạt mục tiêu và ổn định.", "Mỗi 1 tuần khi chỉnh liều; sau đó mỗi 1 tháng trong suốt quá trình điều trị duy trì.", "Mỗi 3 tháng khi chỉnh liều; sau đó mỗi 12 tháng khi người bệnh hết hạt tophi.", "Chỉ xét nghiệm 1 lần trước khi khởi trị; không cần lặp lại nếu không tái phát cơn cấp."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 & Mục 5.5 – Theo dõi và đánh giá]", "hint": "Nhớ hai mốc thời gian theo dõi acid uric máu kinh điển: giai đoạn chỉnh liều và giai đoạn ổn định.", "clues": ["9,6 mg/dL", "hạt tophi"], "explain": "Theo mục 4.3.2 và 5.5, cần theo dõi người bệnh và nồng độ acid uric máu mỗi 2 đến 5 tuần trong suốt quá trình điều chỉnh liều thuốc giảm acid uric máu để đánh giá hiệu quả và an toàn; khi các triệu chứng gout đã được kiểm soát và đạt mục tiêu, theo dõi người bệnh và nồng độ acid uric máu định kỳ mỗi 6 tháng."}, {"id": 39, "type": "single", "is_real_exam": false, "topic": "Bài 25 – Tương tác & Chống chỉ định thuốc hạ acid uric máu", "stem": "Phát biểu nào sau đây là ĐÚNG về tương tác thuốc và chống chỉ định của các thuốc điều trị tăng acid uric máu (Mục 4.3.2)?", "options": ["Cần giảm 75% liều azathioprin/6-mercaptopurin khi dùng cùng allopurinol; pegloticase chống chỉ định ở người thiếu men G6PD.", "Febuxostat gây dị ứng chéo hoàn toàn với allopurinol nên chống chỉ định ở người có tiền sử hội chứng mẫn cảm AHS.", "Lesinurad là lựa chọn đơn trị hàng đầu ở người bệnh suy thận nặng vì không gây ảnh hưởng đến chức năng ống thận.", "Allopurinol làm giảm tác dụng của warfarin và theophyllin nên cần tăng liều các thuốc này khi phối hợp chung."], "correct": 0, "source": "[Bài 25 Gout | Mục 4.3.2 – Allopurinol, Febuxostat, Lesinurad, Pegloticase]", "hint": "Kiểm tra tương tác chuyển hóa purin của allopurinol và chống chỉ định tan huyết của pegloticase.", "explain": "Allopurinol ức chế chuyển hóa các thuốc có bản chất purin như azathioprin và 6-mercaptopurin nên phải giảm 75% liều các thuốc này khi phối hợp; ngoài ra allopurinol còn làm TĂNG tác dụng của warfarin và theophyllin, và tăng nguy cơ ban đỏ khi dùng cùng ampicillin. Pegloticase chống chỉ định ở người suy giảm men G6PD vì nguy cơ tan huyết và methemoglobin. Febuxostat không có cấu trúc purin nên KHÔNG gây dị ứng chéo với allopurinol; lesinurad KHÔNG dùng đơn trị vì có thể gây suy thận cấp."}, {"id": 40, "type": "single", "is_real_exam": false, "topic": "Bài 26 – Phân loại viêm phổi trên thực hành lâm sàng", "stem": "Phát biểu nào sau đây là ĐÚNG về phân loại viêm phổi trên thực hành lâm sàng theo mục 2.2.2?", "options": ["HAP xảy ra sau nhập viện ≥ 48 giờ (khởi phát sớm < 5 ngày, muộn ≥ 5 ngày); IDSA/ATS 2019 khuyến cáo không sử dụng khái niệm HCAP.", "HAP xảy ra sau nhập viện ≥ 24 giờ (khởi phát sớm < 7 ngày, muộn ≥ 7 ngày); HCAP hiện vẫn được xếp vào nhóm HAP khởi phát muộn.", "VAP là viêm phổi xuất hiện trong vòng 24 giờ đầu sau khi đặt nội khí quản; CAP được chia thành sớm và muộn dựa vào thời gian sốt.", "Viêm phổi hít thường xảy ra ở thùy trên phổi trái do hít phải khí dung; viêm phổi cơ hội chủ yếu gặp ở người khỏe mạnh dưới 40 tuổi."], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 2.2.2 – Phân loại trên thực hành lâm sàng]", "hint": "Kiểm tra các mốc thời gian 48 giờ, 5 ngày, 48–72 giờ và khuyến cáo IDSA/ATS 2019 về HCAP.", "explain": "Theo mục 2.2.2, viêm phổi bệnh viện (HAP) là viêm phổi mắc phải sau khi nhập viện ít nhất 48 giờ, gồm khởi phát sớm (< 5 ngày) và khởi phát muộn (≥ 5 ngày); VAP xuất hiện 48–72 giờ sau đặt nội khí quản/mở khí quản. Khái niệm viêm phổi liên quan chăm sóc y tế (HCAP) đã được IDSA/ATS 2019 khuyến cáo không nên sử dụng và hiện không còn được xem là HAP. Viêm phổi hít thường xảy ra ở thùy dưới phổi phải."}, {"id": 41, "type": "single", "is_real_exam": false, "topic": "Bài 26 – Tác nhân & Triệu chứng lâm sàng VPCĐ", "stem": "Nhận định nào sau đây là ĐÚNG về thuật ngữ vi khuẩn 'không điển hình' và đặc điểm triệu chứng lâm sàng của viêm phổi cộng đồng (Mục 3.1 & 3.2)?", "options": ["Gọi là 'không điển hình' do cấu trúc thành tế bào đặc biệt không nhuộm Gram được; triệu chứng lâm sàng thường âm thầm, không rõ hội chứng đông đặc.", "Gọi là 'không điển hình' vì tỷ lệ gây bệnh rất hiếm gặp và không đáp ứng với kháng sinh macrolid hay fluoroquinolon hô hấp.", "Người cao tuổi bị viêm phổi do vi khuẩn điển hình luôn sốt rất cao > 39°C kèm rét run và đau ngực kiểu màng phổi rầm rộ.", "Viêm phổi do vi khuẩn điển hình có hội chứng đông đặc đặc trưng bởi rung thanh giảm, gõ vang và rì rào phế nang tăng mạnh."], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.1.1 & Mục 3.2 – Triệu chứng lâm sàng]", "hint": "Xem lại mục 'Lưu ý' dưới danh sách vi khuẩn không điển hình và tam chứng hội chứng đông đặc.", "explain": "Thuật ngữ 'không điển hình' không liên quan đến tỷ lệ gây bệnh hay mức độ đáp ứng kháng sinh, mà do các vi khuẩn này có cấu trúc thành tế bào không điển hình (thiếu một phần hoặc không có vách tế bào) nên không thể nhuộm Gram như vi khuẩn Gram âm/Gram dương thông thường. Về lâm sàng, viêm phổi không điển hình thường âm thầm (sốt nhẹ, đau đầu, ho khan, không rõ hội chứng đông đặc); hội chứng đông đặc gồm rung thanh TĂNG, gõ ĐỤC, rì rào phế nang GIẢM; người cao tuổi có thể không có sốt nhưng có tím tái, khó thở, nhịp thở nhanh > 30 lần/phút."}, {"id": 42, "type": "single", "is_real_exam": false, "topic": "Bài 26 – Nguyên tắc sử dụng kháng sinh VPCĐ", "stem": "Theo mục 3.5.2 (Nguyên tắc điều trị VPCĐ), mốc thời gian khởi trị kháng sinh ở người bệnh có sốc nhiễm khuẩn kèm theo và thời gian điều trị tối thiểu khi nhiễm Legionella/Chlamydia lần lượt là:", "options": ["Bắt đầu kháng sinh trong vòng 1 giờ; thời gian điều trị tối thiểu 2–3 tuần.", "Bắt đầu kháng sinh trong vòng 4 giờ; thời gian điều trị tối thiểu 5–7 ngày.", "Bắt đầu kháng sinh trong vòng 6 giờ; thời gian điều trị tối thiểu 7–10 ngày.", "Bắt đầu kháng sinh trong vòng 24 giờ; thời gian điều trị tối thiểu đúng 14 ngày."], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.5.2 – Nguyên tắc điều trị]", "hint": "Phân biệt mốc 4 giờ (CAP thông thường) với mốc khẩn cấp khi có sốc nhiễm khuẩn/nhiễm khuẩn huyết.", "explain": "Theo mục 3.5.2, điều trị kháng sinh CAP tối ưu trong vòng 4 giờ sau khi nhập viện/chẩn đoán, nhưng đối với người bệnh bị nhiễm khuẩn huyết hoặc sốc nhiễm khuẩn kèm theo phải bắt đầu dùng kháng sinh trong vòng 1 giờ. Thời gian điều trị CAP không biến chứng trung bình 7–10 ngày (ít nhất 5 ngày), nhưng nếu do Legionella hoặc Chlamydia cần điều trị tối thiểu 2–3 tuần (và tối thiểu 14 ngày ở người dùng thuốc ức chế miễn dịch/corticoid lâu dài)."}, {"id": 43, "type": "single", "is_real_exam": false, "topic": "Bài 26 – Lựa chọn kháng sinh VPCĐ (Ngoại trú & MRSA/Pseudomonas)", "stem": "Theo Bảng 26.10 và Bảng 26.11, nhận định nào sau đây là ĐÚNG về lựa chọn kháng sinh điều trị viêm phổi cộng đồng?", "options": ["Người bệnh ngoại trú có bệnh đồng mắc (suy tim, ĐTĐ) cần phối hợp β-lactam với macrolid/doxycyclin; nghi Pseudomonas nhưng dị ứng penicillin thì thay β-lactam bằng aztreonam.", "Người bệnh ngoại trú ≥ 65 tuổi kèm đái tháo đường chỉ cần đơn trị amoxicillin 1 g x 3 lần/ngày đường uống trong 5 ngày.", "Người bệnh CAP không nặng (CURB-65 = 2 điểm) có nguy cơ MRSA nhưng PCR nhanh phết mũi âm tính vẫn bắt buộc thêm vancomycin kinh nghiệm.", "Hiệp hội ESCMID 2023 khuyến cáo ưu tiên phác đồ phối hợp β-lactam với fluoroquinolon hơn so với phối hợp β-lactam với macrolid."], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.5.3, Bảng 26.10 & Bảng 26.11]", "hint": "Kiểm tra điều trị ngoại trú có bệnh đồng mắc, xử trí PCR phết mũi âm tính và thuốc thay thế khi dị ứng penicillin.", "explain": "Theo Bảng 26.10, người bệnh ngoại trú ≥ 65 tuổi hoặc có bệnh đồng mắc (suy tim, ĐTĐ, suy thận/gan, COPD...) cần phác đồ phối hợp (Amoxicillin/clavulanat hoặc cefpodoxim/cefdinir/cefditoren + Macrolid hoặc Doxycyclin). Theo Bảng 26.11, ở người nghi nhiễm Pseudomonas có dị ứng penicillin, thay β-lactam kháng Pseudomonas bằng aztreonam. Với CAP không nặng (CURB-65 = 2) có nguy cơ MRSA, nếu PCR nhanh phết mũi âm tính thì KHÔNG dùng kháng sinh kinh nghiệm phủ MRSA; ESCMID 2023 ưu tiên β-lactam + macrolid (3–5 ngày) hơn β-lactam + fluoroquinolon."}, {"id": 44, "type": "single", "is_real_exam": false, "topic": "Bài 26 – Dự phòng VPCĐ & Chuyển đổi IV sang PO", "stem": "Theo mục 3.6 (Dự phòng VPCĐ) và Slide 40–41 (Chuyển đổi kháng sinh đường tiêm sang đường uống), phát biểu nào sau đây là ĐÚNG?", "options": ["Tiêm vaccin phế cầu cho người ≥ 65 tuổi hoặc ≥ 50 tuổi có bệnh mạn; chuyển Vancomycin IV sang uống bằng Linezolid 600 mg mỗi 12 giờ.", "Chỉ tiêm vaccin phế cầu và vaccin cúm cho người trên 75 tuổi; điều kiện chuyển IV sang PO bắt buộc phải cấy đàm âm tính.", "Khi chuyển từ Ceftriaxon 1–2 g mỗi 24 giờ IV sang uống có thể chọn Azithromycin 500 mg mỗi 24 giờ đơn trị.", "Khi chuyển từ Ciprofloxacin 400 mg IV mỗi 12 giờ sang uống, liều đường uống tương đương là Ciprofloxacin 250 mg mỗi 12 giờ."], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 3.6 & Slide 40–41]", "hint": "Kiểm tra mốc tuổi tiêm vaccin phế cầu (≥ 65 hoặc ≥ 50 có bệnh mạn) và bảng quy đổi Vancomycin IV -> PO.", "explain": "Mục 3.6 khuyến cáo tiêm vaccin phòng phế cầu cho người ≥ 65 tuổi hoặc ≥ 50 tuổi mắc bệnh mạn tính (ĐTĐ, COPD, cắt lách) và tiêm vaccin cúm cho mọi người ≥ 50 tuổi cùng nhóm nguy cơ cao. Theo Slide 41 (QĐ 4815/QĐ-BYT 2020), Vancomycin IV chuyển sang đường uống bằng Linezolid 600 mg mỗi 12 giờ. Ceftriaxon IV chuyển sang Ciprofloxacin 500–750 mg mỗi 12 giờ hoặc Amoxicillin/clavulanat 875/125 mg mỗi 12 giờ; Ciprofloxacin 400 mg IV mỗi 12 giờ chuyển sang Ciprofloxacin 500 mg PO mỗi 12 giờ."}, {"id": 45, "type": "single", "is_real_exam": false, "topic": "Bài 26 – Chăm sóc dược người bệnh viêm phổi", "stem": "Trong quy trình 5 bước chăm sóc dược cho người bệnh viêm phổi (Mục 5), hoạt động nào sau đây thuộc bước THU THẬP THÔNG TIN (5.1) và bước ĐÁNH GIÁ THÔNG TIN (5.2)?", "options": ["Khai thác tiền sử dùng kháng sinh trước đây và dị ứng thuốc; rà soát xét nghiệm vi sinh, chức năng gan thận và các vấn đề liên quan đến thuốc (DRPs).", "Tự ý đổi kháng sinh đường tiêm sang đường uống khi người bệnh hết sốt mà không cần trao đổi với nhóm chăm sóc liên ngành.", "Chỉ ghi nhận tiền sử dị ứng thức ăn và bỏ qua tiền sử dùng kháng sinh trong 90 ngày trước vì không ảnh hưởng đến lựa chọn thuốc.", "Lập kế hoạch tư vấn xuất viện ở bước thu thập thông tin và chỉ bắt đầu theo dõi chức năng thận sau khi đã kết thúc liệu trình kháng sinh."], "correct": 0, "source": "[Bài 26 Viêm phổi | Mục 5.1 – 5.5 – Chăm sóc dược]", "hint": "Tiền sử dùng kháng sinh trước đây và dị ứng thuốc là thông tin cốt lõi của bước 5.1.", "explain": "Theo mục 5.1 và 5.2, dược sĩ lâm sàng cần khai thác tiền sử bệnh và tiền sử dùng thuốc (đặc biệt là tiền sử sử dụng kháng sinh trước đây và tiền sử dị ứng thuốc); sau đó xem xét triệu chứng lâm sàng, xét nghiệm vi sinh, chức năng gan thận và rà soát thuốc đang dùng để phát hiện các vấn đề liên quan đến thuốc (lựa chọn kháng sinh, liều dùng, thời gian, tương tác, ADR). Việc lập kế hoạch theo dõi PK/PD và tư vấn xuất viện thuộc bước 5.3–5.4 trong nhóm chăm sóc liên ngành."}]}</script>
+  <script type="application/json" id="slide-images-data">{}</script>
+  <script>
+    (function() {
+      const RAW_DATA = JSON.parse(document.getElementById("exam-data").textContent);
+      const SLIDE_IMAGES = JSON.parse(document.getElementById("slide-images-data").textContent || "{}");
+      const BASE_QUESTIONS = RAW_DATA.questions || [];
+      const CASES = RAW_DATA.cases || {};
+      const STORAGE_KEY = "gehihi_exam_v17_luyen_tap_thuc_tap_duoc_lam__ef0ed9f9d2";
+
+      let questions = [];
+      let currentIdx = 0;
+      let summaryOpen = false;
+      let autoSummarized = false;
+      let showReviewSheet = false;
+      let answers = {};
+      let checkedMulti = {};
+      let rubricRevealed = {};
+      let rubricChecked = {};
+      let rubricTouched = {};
+      let struck = {};
+      let hintOpened = {};
+      let takeaways = {};
+      let flags = {};
+      let pendingModalAction = null;
+      let exportInFlight = false;
+
+      const btnEarlySummary = document.getElementById("btn-early-summary");
+      const btnHideSummary = document.getElementById("btn-hide-summary");
+      const btnShuffle = document.getElementById("btn-shuffle");
+      const btnTheme = document.getElementById("btn-theme");
+      const summaryBanner = document.getElementById("summary-banner");
+      const summaryLabel = document.getElementById("summary-label");
+      const scoreBig = document.getElementById("score-big");
+      const realSummaryNote = document.getElementById("real-summary-note");
+      const pendingNote = document.getElementById("pending-note");
+      const exportStatus = document.getElementById("export-status");
+      const topicBars = document.getElementById("topic-bars");
+      const btnReviewSheet = document.getElementById("btn-review-sheet");
+      const btnExportResult = document.getElementById("btn-export-result");
+      const btnCloseReview = document.getElementById("btn-close-review");
+      const reviewSheet = document.getElementById("review-sheet");
+      const reviewSheetList = document.getElementById("review-sheet-list");
+      const btnRetryWrong = document.getElementById("btn-retry-wrong");
+      const btnRetryWrongFlagged = document.getElementById("btn-retry-wrong-flagged");
+      const btnResetAll = document.getElementById("btn-reset-all");
+      const workspace = document.getElementById("workspace");
+      const caseTitle = document.getElementById("case-title");
+      const caseBody = document.getElementById("case-body");
+      const caseLabs = document.getElementById("case-labs");
+      const questionCard = document.getElementById("question-card");
+      const qNumPill = document.getElementById("q-num-pill");
+      const qTopicPill = document.getElementById("q-topic-pill");
+      const qTypePill = document.getElementById("q-type-pill");
+      const qRealPill = document.getElementById("q-real-pill");
+      const qRealNotice = document.getElementById("q-real-notice");
+      const btnFlag = document.getElementById("btn-flag");
+      const qStem = document.getElementById("q-stem");
+      const hintWrap = document.getElementById("hint-wrap");
+      const btnHint = document.getElementById("btn-hint");
+      const hintBox = document.getElementById("hint-box");
+      const takeawayInput = document.getElementById("takeaway-input");
+      const optionsList = document.getElementById("options-list");
+      const multiCheckBar = document.getElementById("multi-check-bar");
+      const btnCheckMulti = document.getElementById("btn-check-multi");
+      const rubricArea = document.getElementById("rubric-area");
+      const rubricInput = document.getElementById("rubric-input");
+      const btnRevealRubric = document.getElementById("btn-reveal-rubric");
+      const rubricChecklist = document.getElementById("rubric-checklist");
+      const explainBox = document.getElementById("explain-box");
+      const explainHead = document.getElementById("explain-head");
+      const explainStatus = document.getElementById("explain-status");
+      const explainSource = document.getElementById("explain-source");
+      const explainBody = document.getElementById("explain-body");
+      const evidenceSlot = document.getElementById("evidence-slot");
+      const imgZoomModal = document.getElementById("img-zoom-modal");
+      const imgZoomTarget = document.getElementById("img-zoom-target");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const statAnswered = document.getElementById("stat-answered");
+      const statCorrect = document.getElementById("stat-correct");
+      const progressFill = document.getElementById("progress-fill");
+      const questionStrip = document.getElementById("question-strip");
+      const realExamBanner = document.getElementById("real-exam-banner");
+      const realExamBannerText = document.getElementById("real-exam-banner-text");
+      const btnNextReal = document.getElementById("btn-next-real");
+      const btnTogglePalette = document.getElementById("btn-toggle-palette");
+      const paletteGrid = document.getElementById("palette-grid");
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const modalTitle = document.getElementById("modal-title");
+      const modalMsg = document.getElementById("modal-msg");
+      const modalCancel = document.getElementById("modal-cancel");
+      const modalConfirm = document.getElementById("modal-confirm");
+
+      function getRealExamRef(q) {
+        return String((q && (q.real_exam_ref || q.real_exam_source || q.past_exam_source)) || "").trim();
+      }
+      function isRealExamQ(q) {
+        return !!(q && (q.is_real_exam || getRealExamRef(q)));
+      }
+
+      if (btnNextReal) {
+        btnNextReal.addEventListener("click", () => {
+          const realIdxs = [];
+          questions.forEach((q, idx) => { if (isRealExamQ(q)) realIdxs.push(idx); });
+          if (!realIdxs.length) return;
+          const next = realIdxs.find((idx) => idx > currentIdx);
+          currentIdx = next !== undefined ? next : realIdxs[0];
+          saveSession();
+          renderAll();
+        });
+      }
+
+      if (btnTogglePalette && questionStrip) {
+        btnTogglePalette.addEventListener("click", () => {
+          const open = questionStrip.classList.toggle("palette-open");
+          btnTogglePalette.textContent = open ? "Thu gọn danh sách ▴" : "Danh sách câu ▾";
+        });
+      }
+
+      function openImgZoom(src) { imgZoomTarget.src = src; imgZoomModal.classList.add("open"); }
+      imgZoomModal.addEventListener("click", () => imgZoomModal.classList.remove("open"));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") imgZoomModal.classList.remove("open"); });
+
+      function buildEvidenceElement(q) {
+        const imgSrc = q.slide_img_key ? SLIDE_IMAGES[q.slide_img_key] : "";
+        const txt = (q.evidence_text || "").trim();
+        if (!imgSrc && !txt) return null;
+
+        const det = document.createElement("details");
+        det.className = "evidence-box";
+        const sum = document.createElement("summary");
+        const label = imgSrc ? "Xem trích dẫn & ảnh Slide gốc" : "Xem trích dẫn gốc từ Slide";
+        sum.textContent = label + (q.source ? ` · ${q.source}` : "");
+        det.appendChild(sum);
+
+        const content = document.createElement("div");
+        content.className = "evidence-content";
+        if (txt) {
+          const tDiv = document.createElement("div");
+          tDiv.className = "evidence-text";
+          tDiv.textContent = txt;
+          content.appendChild(tDiv);
+        }
+        if (imgSrc) {
+          const img = document.createElement("img");
+          img.className = "evidence-img";
+          img.src = imgSrc;
+          img.alt = q.source || "Anh slide goc";
+          img.title = "Bấm vào ảnh để phóng to";
+          img.addEventListener("click", () => openImgZoom(imgSrc));
+          content.appendChild(img);
+        }
+        det.appendChild(content);
+        return det;
+      }
+
+      function saveSession() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            questions, currentIdx, summaryOpen, autoSummarized, answers,
+            checkedMulti, rubricRevealed, rubricChecked, rubricTouched, struck, hintOpened, takeaways, flags
+          }));
+        } catch (e) {}
+      }
+      function clearSession() { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
+      function tryRestoreSession() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const s = JSON.parse(raw);
+          if (!Array.isArray(s.questions) || !s.questions.length) return false;
+          questions = s.questions;
+          currentIdx = Math.min(Math.max(0, Number(s.currentIdx) || 0), questions.length - 1);
+          summaryOpen = !!s.summaryOpen;
+          autoSummarized = !!s.autoSummarized;
+          answers = s.answers || {};
+          checkedMulti = s.checkedMulti || {};
+          rubricRevealed = s.rubricRevealed || {};
+          rubricChecked = s.rubricChecked || {};
+          rubricTouched = s.rubricTouched || {};
+          struck = s.struck || {};
+          hintOpened = s.hintOpened || {};
+          takeaways = s.takeaways || {};
+          flags = s.flags || {};
+          renderAll();
+          return true;
+        } catch (e) { return false; }
+      }
+
+      // 3 Themes: Light / Sepia / Dark
+      const themes = ["light", "sepia", "dark"];
+      const themeLabels = { light: "Sáng", sepia: "Sepia", dark: "Tối" };
+      let currentTheme = "light";
+      try {
+        const savedT = localStorage.getItem("gehihi_exam_theme");
+        if (themes.includes(savedT)) currentTheme = savedT;
+      } catch (e) {}
+      function applyTheme(t) {
+        currentTheme = themes.includes(t) ? t : "light";
+        document.documentElement.setAttribute("data-theme", currentTheme);
+        btnTheme.textContent = themeLabels[currentTheme];
+        try { localStorage.setItem("gehihi_exam_theme", currentTheme); } catch (e) {}
+      }
+      applyTheme(currentTheme);
+      btnTheme.addEventListener("click", () => applyTheme(themes[(themes.indexOf(currentTheme) + 1) % themes.length]));
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function prepareQuestions(list, shouldShuffle) {
+        const cloned = list.map((q) => {
+          const qtype = q.type || "single";
+          if (qtype === "single" || qtype === "multi") {
+            const corrSet = new Set(qtype === "single" ? [q.correct] : q.correct);
+            const indexed = q.options.map((text, idx) => ({ text, isCorrect: corrSet.has(idx) }));
+            const finalOpts = (shouldShuffle && indexed.length > 2) ? shuffleArray(indexed) : indexed;
+            const newCorrect = qtype === "single"
+              ? finalOpts.findIndex((o) => o.isCorrect)
+              : finalOpts.map((o, i) => (o.isCorrect ? i : -1)).filter((i) => i >= 0);
+            return Object.assign({}, q, {
+              type: qtype,
+              options: finalOpts.map((o) => o.text),
+              correct: newCorrect
+            });
+          }
+          return Object.assign({}, q, { type: qtype });
+        });
+        if (!shouldShuffle) return cloned;
+        const groups = [];
+        const caseMap = new Map();
+        cloned.forEach((q) => {
+          if (q.case_id) {
+            if (!caseMap.has(q.case_id)) {
+              const g = [];
+              caseMap.set(q.case_id, g);
+              groups.push(g);
+            }
+            caseMap.get(q.case_id).push(q);
+          } else {
+            groups.push([q]);
+          }
+        });
+        return shuffleArray(groups).flat();
+      }
+
+      function openModal(title, msg, onConfirm) {
+        modalTitle.textContent = title;
+        modalMsg.textContent = msg;
+        pendingModalAction = onConfirm;
+        modalBackdrop.classList.add("open");
+      }
+      function closeModal() { modalBackdrop.classList.remove("open"); pendingModalAction = null; }
+      modalCancel.addEventListener("click", closeModal);
+      modalConfirm.addEventListener("click", () => { const fn = pendingModalAction; closeModal(); if (fn) fn(); });
+      modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+      function isRevealed(q) {
+        if (q.type === "single") return answers[q.id] !== undefined;
+        if (q.type === "multi") return !!checkedMulti[q.id];
+        if (q.type === "rubric") return !!rubricRevealed[q.id];
+        return false;
+      }
+
+      function isCompleted(q) {
+        if (!isRevealed(q)) return false;
+        if (q.type === "rubric") return !!rubricTouched[q.id];
+        return true;
+      }
+
+      function getGradeState(q) {
+        if (!isRevealed(q)) return "unanswered";
+        if (q.type === "single") return answers[q.id] === q.correct ? "correct" : "wrong";
+        if (q.type === "multi") {
+          const sel = Array.isArray(answers[q.id]) ? answers[q.id].slice().sort((a, b) => a - b) : [];
+          const cor = q.correct.slice().sort((a, b) => a - b);
+          return (sel.length === cor.length && sel.every((v, i) => v === cor[i])) ? "correct" : "wrong";
+        }
+        if (q.type === "rubric") {
+          if (!rubricTouched[q.id]) return "pending";
+          const items = q.rubric || [];
+          if (!items.length) return "pending";
+          const map = rubricChecked[q.id] || {};
+          let earned = 0;
+          items.forEach((_, i) => { if (map[i]) earned++; });
+          return earned >= Math.ceil(items.length * 0.7) ? "correct" : "wrong";
+        }
+        return "wrong";
+      }
+
+      function checkAutoSummarize() {
+        if (!autoSummarized && questions.length > 0 && questions.every((q) => isCompleted(q))) {
+          autoSummarized = true;
+          summaryOpen = true;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          exportResultJson();
+        }
+      }
+
+      function toggleStrike(qid, optIdx) {
+        if (!struck[qid]) struck[qid] = {};
+        struck[qid][optIdx] = !struck[qid][optIdx];
+        saveSession();
+        renderQuestion();
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      function highlightCluesHtml(text, clues) {
+        let out = escapeHtml(text);
+        if (!Array.isArray(clues) || !clues.length) return out;
+        const bs = String.fromCharCode(92);
+        const specials = ".*+?^${}()|[]" + bs;
+        clues.filter(Boolean).forEach((clue) => {
+          const escaped = Array.from(escapeHtml(clue)).map((c) => specials.includes(c) ? bs + c : c).join("");
+          if (!escaped) return;
+          const re = new RegExp(`(${escaped})`, "gi");
+          out = out.replace(re, '<mark class="clue-mark">$1</mark>');
+        });
+        return out;
+      }
+
+      function renderCasePane(q, revealed) {
+        const c = q.case_id ? CASES[q.case_id] : null;
+        if (!c) { workspace.classList.remove("has-case"); return; }
+        workspace.classList.add("has-case");
+        caseTitle.textContent = c.title || "Hồ sơ bệnh án";
+        const activeClues = revealed ? (q.clues || []) : [];
+        caseBody.innerHTML = highlightCluesHtml(c.body || "", activeClues);
+        caseLabs.innerHTML = "";
+        if (c.labs && c.labs.headers && c.labs.rows) {
+          const tbl = document.createElement("table");
+          tbl.className = "lab-table";
+          const thead = document.createElement("thead");
+          const hr = document.createElement("tr");
+          c.labs.headers.forEach((h) => {
+            const th = document.createElement("th");
+            th.textContent = h;
+            hr.appendChild(th);
+          });
+          thead.appendChild(hr);
+          tbl.appendChild(thead);
+          const tbody = document.createElement("tbody");
+          c.labs.rows.forEach((r) => {
+            const tr = document.createElement("tr");
+            r.forEach((cell) => {
+              const td = document.createElement("td");
+              td.innerHTML = highlightCluesHtml(cell, activeClues);
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          caseLabs.appendChild(tbl);
+        }
+      }
+
+      function renderQuestion() {
+        const q = questions[currentIdx];
+        if (!q) return;
+        const revealed = isRevealed(q);
+        renderCasePane(q, revealed);
+
+        qNumPill.textContent = `Câu ${String(currentIdx + 1).padStart(2, "0")} / ${String(questions.length).padStart(2, "0")}`;
+        qTopicPill.textContent = q.topic || "Tổng hợp";
+        if (q.type === "multi" || q.type === "rubric") {
+          qTypePill.textContent = q.type === "multi" ? "Chọn nhiều đáp án" : "Tự luận Rubric";
+          qTypePill.classList.add("visible");
+        } else {
+          qTypePill.textContent = "";
+          qTypePill.classList.remove("visible");
+        }
+        const isReal = isRealExamQ(q);
+        const realRef = getRealExamRef(q);
+        if (questionCard) questionCard.classList.toggle("is-real-card", isReal);
+        if (isReal) {
+          qRealPill.textContent = realRef ? `⚠ Đề thật · ${realRef}` : "⚠ Đề thật từng xuất hiện";
+          qRealPill.title = realRef ? `Câu đề thật từng xuất hiện (${realRef})` : "Câu đề thật từng xuất hiện";
+          qRealPill.classList.add("visible");
+          qRealNotice.textContent = realRef
+            ? `⚠ Cảnh báo đề thật: Câu này từng xuất hiện trong đề thi thật (${realRef}) — hãy nắm chắc cơ chế gốc, tránh tự đánh giá ảo nếu đã từng gặp.`
+            : "⚠ Cảnh báo đề thật: Câu này từng xuất hiện trong đề thi thật — hãy nắm chắc cơ chế gốc, tránh tự đánh giá ảo nếu đã từng gặp.";
+          qRealNotice.classList.add("visible");
+        } else {
+          qRealPill.textContent = "";
+          qRealPill.classList.remove("visible");
+          qRealNotice.textContent = "";
+          qRealNotice.classList.remove("visible");
+        }
+        qStem.textContent = q.stem;
+
+        btnFlag.classList.toggle("flagged", !!flags[q.id]);
+        btnFlag.textContent = flags[q.id] ? "★ Đã đánh dấu" : "Đánh dấu";
+
+        const hasHint = !revealed && !!(q.hint && String(q.hint).trim());
+        hintWrap.classList.toggle("visible", hasHint);
+        if (hasHint) {
+          const isOpen = !!hintOpened[q.id];
+          hintBox.classList.toggle("visible", isOpen);
+          hintBox.textContent = "Gợi ý: " + q.hint;
+          btnHint.textContent = isOpen ? "Ẩn gợi ý" : "Gợi ý tư duy";
+        } else {
+          hintBox.classList.remove("visible");
+        }
+
+        const letters = ["A", "B", "C", "D", "E", "F"];
+        optionsList.innerHTML = "";
+        multiCheckBar.classList.remove("visible");
+        rubricArea.classList.remove("visible");
+
+        if (q.type === "single" || q.type === "multi") {
+          const chosen = answers[q.id];
+          const selSet = new Set(q.type === "single" ? (chosen !== undefined ? [chosen] : []) : (Array.isArray(chosen) ? chosen : []));
+          const corrSet = new Set(q.type === "single" ? [q.correct] : q.correct);
+          const struckMap = struck[q.id] || {};
+
+          q.options.forEach((optText, idx) => {
+            const row = document.createElement("div");
+            row.className = "option-row";
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            const isStruck = !revealed && !!struckMap[idx];
+            if (isStruck) btn.classList.add("struck");
+
+            if (revealed) {
+              btn.disabled = true;
+              if (corrSet.has(idx)) btn.classList.add("correct");
+              else if (selSet.has(idx)) btn.classList.add("wrong");
+            } else if (selSet.has(idx)) {
+              btn.classList.add("selected");
+            }
+            const shapeCls = q.type === "multi" ? "opt-letter square" : "opt-letter";
+            btn.innerHTML = `<span class="${shapeCls}">${letters[idx] || (idx + 1)}</span><span class="opt-text"></span>`;
+            btn.querySelector(".opt-text").textContent = optText;
+            btn.addEventListener("click", () => {
+              if (revealed) return;
+              if (struck[q.id] && struck[q.id][idx]) struck[q.id][idx] = false;
+              if (q.type === "single") {
+                answers[q.id] = idx;
+                checkAutoSummarize();
+              } else {
+                const cur = new Set(Array.isArray(answers[q.id]) ? answers[q.id] : []);
+                if (cur.has(idx)) cur.delete(idx); else cur.add(idx);
+                answers[q.id] = Array.from(cur);
+              }
+              saveSession();
+              renderAll();
+            });
+            btn.addEventListener("contextmenu", (e) => {
+              if (revealed) return;
+              e.preventDefault();
+              toggleStrike(q.id, idx);
+            });
+            row.appendChild(btn);
+
+            if (!revealed) {
+              const sBtn = document.createElement("button");
+              sBtn.type = "button";
+              sBtn.className = "strike-btn" + (isStruck ? " active" : "");
+              sBtn.title = "Gạch bỏ phương án loại trừ (hoặc click chuột phải)";
+              sBtn.textContent = "✕";
+              sBtn.addEventListener("click", () => toggleStrike(q.id, idx));
+              row.appendChild(sBtn);
+            }
+            optionsList.appendChild(row);
+          });
+
+          if (q.type === "multi" && !revealed && selSet.size > 0) {
+            multiCheckBar.classList.add("visible");
+          }
+        } else if (q.type === "rubric") {
+          rubricArea.classList.add("visible");
+          rubricInput.value = typeof answers[q.id] === "string" ? answers[q.id] : "";
+          btnRevealRubric.style.display = revealed ? "none" : "inline-flex";
+          rubricChecklist.classList.toggle("visible", revealed);
+          rubricChecklist.innerHTML = "";
+          if (revealed) {
+            const head = document.createElement("div");
+            head.style.cssText = "font-weight:800;font-size:0.84rem;color:var(--navy);margin-bottom:4px;";
+            head.textContent = "Tự tích chọn các ý bạn đã nêu đúng (đạt ≥ 70% số ý tính là Đạt):";
+            rubricChecklist.appendChild(head);
+            const checkedMap = rubricChecked[q.id] || {};
+            (q.rubric || []).forEach((item, rIdx) => {
+              const lbl = document.createElement("label");
+              lbl.className = "rubric-item";
+              const cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.checked = !!checkedMap[rIdx];
+              cb.addEventListener("change", () => {
+                if (!rubricChecked[q.id]) rubricChecked[q.id] = {};
+                rubricChecked[q.id][rIdx] = cb.checked;
+                rubricTouched[q.id] = true;
+                checkAutoSummarize();
+                saveSession();
+                renderAll();
+              });
+              const pts = document.createElement("span");
+              pts.className = "rubric-pts";
+              pts.textContent = item.points ? `[${item.points}đ]` : "[✓]";
+              const txt = document.createElement("span");
+              txt.textContent = item.text;
+              lbl.appendChild(cb);
+              lbl.appendChild(pts);
+              lbl.appendChild(txt);
+              rubricChecklist.appendChild(lbl);
+            });
+            if (!rubricTouched[q.id]) {
+              const zeroBtn = document.createElement("button");
+              zeroBtn.type = "button";
+              zeroBtn.className = "btn";
+              zeroBtn.style.cssText = "margin-top:6px;align-self:flex-start;font-size:0.78rem;";
+              zeroBtn.textContent = "Chưa nhớ ý nào (Đánh dấu cần ôn lại)";
+              zeroBtn.addEventListener("click", () => {
+                rubricTouched[q.id] = true;
+                checkAutoSummarize();
+                saveSession();
+                renderAll();
+              });
+              rubricChecklist.appendChild(zeroBtn);
+            }
+          }
+        }
+
+        evidenceSlot.innerHTML = "";
+        if (revealed) {
+          const gState = getGradeState(q);
+          explainBox.classList.add("visible");
+          explainBox.classList.toggle("is-wrong", gState === "wrong");
+          explainBox.classList.toggle("is-pending", gState === "pending");
+          explainHead.className = "explain-head " + (gState === "correct" ? "ok" : (gState === "pending" ? "pending" : "err"));
+          if (q.type === "single") {
+            explainStatus.textContent = gState === "correct"
+              ? `✓ Chính xác (${letters[q.correct]})`
+              : `✕ Chưa đúng · Đáp án đúng: ${letters[q.correct]}`;
+          } else if (q.type === "multi") {
+            const corrStr = q.correct.map((i) => letters[i]).join(", ");
+            explainStatus.textContent = gState === "correct"
+              ? `✓ Chính xác (${corrStr})`
+              : `✕ Chưa đủ/chưa đúng · Đáp án đúng: ${corrStr}`;
+          } else {
+            explainStatus.textContent = gState === "pending"
+              ? "Tích vào các ý Rubric ở trên để chấm điểm câu này"
+              : (gState === "correct" ? "✓ Tự luận: Đạt chuẩn (≥ 70% số ý)" : "✕ Tự luận: Cần ôn thêm (< 70% số ý)");
+          }
+          explainSource.textContent = q.source || "";
+          explainBody.textContent = q.explain || "";
+          takeawayInput.value = takeaways[q.id] || "";
+          const evEl = buildEvidenceElement(q);
+          if (evEl) evidenceSlot.appendChild(evEl);
+        } else {
+          explainBox.classList.remove("visible", "is-wrong", "is-pending");
+        }
+
+        btnPrev.disabled = currentIdx === 0;
+        btnNext.disabled = currentIdx === questions.length - 1;
+      }
+
+      function renderStrip() {
+        const revealedCount = questions.filter((q) => isRevealed(q)).length;
+        const graded = questions.filter((q) => { const g = getGradeState(q); return g === "correct" || g === "wrong"; });
+        const correctCount = graded.filter((q) => getGradeState(q) === "correct").length;
+        statAnswered.textContent = `${revealedCount}/${questions.length}`;
+        statCorrect.textContent = `${correctCount}/${graded.length}`;
+        const pct = questions.length ? Math.round((revealedCount / questions.length) * 100) : 0;
+        progressFill.style.width = pct + "%";
+
+        const realCount = questions.filter((q) => isRealExamQ(q)).length;
+        if (realExamBanner && realExamBannerText) {
+          if (realCount > 0) {
+            realExamBannerText.textContent = `⚠ Cảnh báo: Bộ đề có ${realCount}/${questions.length} câu ĐỀ THẬT từng xuất hiện (chấm cam ở bảng câu hỏi).`;
+            realExamBanner.classList.add("visible");
+          } else {
+            realExamBanner.classList.remove("visible");
+          }
+        }
+
+        paletteGrid.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pal-btn";
+          b.textContent = String(idx + 1);
+          if (idx === currentIdx) b.classList.add("current");
+          if (flags[q.id]) b.classList.add("flagged");
+          if (isRealExamQ(q)) {
+            b.classList.add("is-real");
+            const rRef = getRealExamRef(q);
+            b.title = rRef ? `Đề thật từng xuất hiện (${rRef})` : "Đề thật từng xuất hiện";
+          }
+          const gState = getGradeState(q);
+          if (gState === "correct") b.classList.add("p-correct");
+          else if (gState === "wrong") b.classList.add("p-wrong");
+          else if (gState === "pending") b.classList.add("p-pending");
+          else if (q.type === "multi" && Array.isArray(answers[q.id]) && answers[q.id].length > 0) b.classList.add("answered");
+          b.addEventListener("click", () => { currentIdx = idx; saveSession(); renderAll(); });
+          paletteGrid.appendChild(b);
+        });
+      }
+
+      function renderReviewSheet() {
+        if (!summaryOpen || !showReviewSheet) {
+          reviewSheet.classList.remove("visible");
+          return;
+        }
+        reviewSheet.classList.add("visible");
+        reviewSheetList.innerHTML = "";
+        const items = questions
+          .map((q, idx) => ({ q, idx, state: getGradeState(q), flagged: !!flags[q.id] }))
+          .filter((x) => x.state === "wrong" || x.flagged);
+
+        if (!items.length) {
+          reviewSheetList.textContent = "Chưa có câu sai hay câu gắn cờ nào. Quá vững!";
+          return;
+        }
+        items.forEach(({ q, idx, state, flagged }) => {
+          const div = document.createElement("div");
+          div.className = "review-item" + (state !== "wrong" ? " flagged-only" : "");
+
+          const meta = document.createElement("div");
+          meta.className = "review-item-meta";
+          const left = document.createElement("span");
+          const tags = [];
+          if (isRealExamQ(q)) {
+            const rRef = getRealExamRef(q);
+            tags.push(rRef ? `⚠ Đề thật (${rRef})` : "⚠ Đề thật");
+          }
+          if (state === "wrong") tags.push("Sai");
+          if (flagged) tags.push("Gắn cờ");
+          left.textContent = `Câu ${idx + 1} · ${q.topic || "Tổng hợp"} · ${tags.join(" + ")}`;
+          const right = document.createElement("span");
+          right.textContent = q.source || "";
+          meta.appendChild(left); meta.appendChild(right);
+
+          const stem = document.createElement("div");
+          stem.className = "review-item-stem";
+          stem.textContent = q.stem;
+
+          const ans = document.createElement("div");
+          ans.className = "review-item-ans";
+          if (q.type === "single") {
+            ans.textContent = "✓ Đáp án đúng: " + q.options[q.correct];
+          } else if (q.type === "multi") {
+            ans.textContent = "✓ Đáp án đúng: " + q.correct.map((i) => q.options[i]).join(" ; ");
+          } else {
+            ans.textContent = "✓ Ý chuẩn Rubric: " + (q.rubric || []).map((r) => r.text).join(" | ");
+          }
+
+          const exp = document.createElement("div");
+          exp.className = "review-item-exp";
+          exp.textContent = q.explain || "";
+
+          div.appendChild(meta);
+          div.appendChild(stem);
+          div.appendChild(ans);
+          div.appendChild(exp);
+          if (takeaways[q.id] && takeaways[q.id].trim()) {
+            const tk = document.createElement("div");
+            tk.className = "review-takeaway";
+            tk.textContent = "Tự nhắc: " + takeaways[q.id].trim();
+            div.appendChild(tk);
+          }
+          const evEl = buildEvidenceElement(q);
+          if (evEl) div.appendChild(evEl);
+          reviewSheetList.appendChild(div);
+        });
+      }
+
+      function renderSummary() {
+        btnEarlySummary.textContent = summaryOpen ? "Ẩn tổng kết" : "Tổng kết & Lưu";
+        if (!summaryOpen) {
+          summaryBanner.classList.remove("visible");
+          reviewSheet.classList.remove("visible");
+          return;
+        }
+        summaryBanner.classList.add("visible");
+        const graded = questions.filter((q) => { const g = getGradeState(q); return g === "correct" || g === "wrong"; });
+        const pendingCount = questions.filter((q) => getGradeState(q) === "pending").length;
+        const unansweredCount = questions.filter((q) => getGradeState(q) === "unanswered").length;
+        const correctCount = graded.filter((q) => getGradeState(q) === "correct").length;
+        const pct = graded.length ? Math.round((correctCount / graded.length) * 100) : 0;
+
+        summaryLabel.textContent = unansweredCount === 0 && pendingCount === 0
+          ? "Đã hoàn thành toàn bộ bộ câu hỏi"
+          : "Tổng kết tạm thời (có thể tiếp tục làm các câu còn lại)";
+        scoreBig.textContent = graded.length ? `${correctCount}/${graded.length} (${pct}%)` : "Chưa chấm câu nào";
+
+        const realAll = questions.filter((q) => isRealExamQ(q));
+        if (realSummaryNote) {
+          if (realAll.length > 0) {
+            const realGraded = realAll.filter((q) => { const g = getGradeState(q); return g === "correct" || g === "wrong"; });
+            const realOk = realGraded.filter((q) => getGradeState(q) === "correct").length;
+            realSummaryNote.textContent = realGraded.length
+              ? `⚠ Đề thật từng xuất hiện (${realAll.length} câu): đúng ${realOk}/${realGraded.length} câu đã chấm`
+              : `⚠ Đề này có ${realAll.length} câu ĐỀ THẬT từng xuất hiện`;
+            realSummaryNote.classList.add("visible");
+          } else {
+            realSummaryNote.textContent = "";
+            realSummaryNote.classList.remove("visible");
+          }
+        }
+
+        const notes = [];
+        if (unansweredCount > 0) notes.push(`Còn ${unansweredCount} câu chưa làm`);
+        if (pendingCount > 0) notes.push(`Còn ${pendingCount} câu tự luận chờ tích Rubric`);
+        pendingNote.textContent = notes.length ? notes.join(" · ") : "";
+
+        const byTopic = {};
+        questions.forEach((q) => {
+          const t = q.topic || "Tổng hợp";
+          if (!byTopic[t]) byTopic[t] = { total: 0, ok: 0 };
+          const g = getGradeState(q);
+          if (g === "correct" || g === "wrong") {
+            byTopic[t].total++;
+            if (g === "correct") byTopic[t].ok++;
+          }
+        });
+        topicBars.innerHTML = "";
+        Object.keys(byTopic).forEach((t) => {
+          const st = byTopic[t];
+          const div = document.createElement("div");
+          div.className = "topic-stat";
+          const s1 = document.createElement("strong"); s1.textContent = t;
+          const s2 = document.createElement("span");
+          s2.textContent = st.total
+            ? `Đạt ${st.ok}/${st.total} (${Math.round((st.ok / st.total) * 100)}%)`
+            : "Chưa làm";
+          div.appendChild(s1); div.appendChild(s2);
+          topicBars.appendChild(div);
+        });
+
+        const wrongCount = questions.filter((q) => getGradeState(q) === "wrong").length;
+        const wrongOrFlaggedCount = questions.filter((q) => getGradeState(q) === "wrong" || !!flags[q.id]).length;
+        btnRetryWrong.style.display = wrongCount > 0 ? "inline-flex" : "none";
+        btnRetryWrong.textContent = `Làm lại ${wrongCount} câu sai`;
+        btnRetryWrongFlagged.style.display = wrongOrFlaggedCount > wrongCount ? "inline-flex" : "none";
+        btnRetryWrongFlagged.textContent = `Làm lại ${wrongOrFlaggedCount} câu sai + gắn cờ`;
+        btnReviewSheet.style.display = wrongOrFlaggedCount > 0 ? "inline-flex" : "none";
+        btnReviewSheet.textContent = showReviewSheet ? "Ẩn sổ tay lỗ hổng" : `Xem gọn ${wrongOrFlaggedCount} câu sai & gắn cờ`;
+        renderReviewSheet();
+      }
+
+      function renderAll() { renderQuestion(); renderStrip(); renderSummary(); }
+
+      function resetQuiz(sourceList, shouldShuffle) {
+        clearSession();
+        questions = prepareQuestions(sourceList, shouldShuffle);
+        currentIdx = 0;
+        summaryOpen = false;
+        autoSummarized = false;
+        showReviewSheet = false;
+        answers = {};
+        checkedMulti = {};
+        rubricRevealed = {};
+        rubricChecked = {};
+        rubricTouched = {};
+        struck = {};
+        hintOpened = {};
+        takeaways = {};
+        flags = {};
+        if (exportStatus) exportStatus.textContent = "";
+        saveSession();
+        renderAll();
+      }
+
+      function detectExamMeta() {
+        try {
+          const p = decodeURIComponent(window.location.pathname || "");
+          const parts = p.replace(String.fromCharCode(92), "/").split("/").filter(Boolean);
+          const examFile = parts.length ? parts[parts.length - 1] : "";
+          let subject = "";
+          if (parts.length >= 3) {
+            const parentNorm = parts[parts.length - 2]
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .toLowerCase();
+            if (parentNorm.includes("de thi")) {
+              subject = parts[parts.length - 3].normalize("NFC");
+            }
+          }
+          return { subject, exam_file: examFile };
+        } catch (e) {
+          return { subject: "", exam_file: "" };
+        }
+      }
+
+      function buildResultPayload() {
+        const graded = questions.filter((q) => { const g = getGradeState(q); return g === "correct" || g === "wrong"; });
+        const score = graded.filter((q) => getGradeState(q) === "correct").length;
+        const pct = graded.length ? Math.round((score / graded.length) * 100) : 0;
+        const pad = (n) => String(n).padStart(2, "0");
+        const now = new Date();
+        const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+        const meta = detectExamMeta();
+        const slugSubject = meta.subject
+          ? meta.subject.replace(/đ/g, "d").replace(/Đ/g, "D").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "")
+          : "";
+        const filename = slugSubject
+          ? `ketqua_${slugSubject}_${STORAGE_KEY}_${stamp}.json`
+          : `ketqua_${STORAGE_KEY}_${stamp}.json`;
+        const payload = {
+          schema: "gehihi_exam_result_v1",
+          exported_at: now.toISOString(),
+          storage_key: STORAGE_KEY,
+          subject: meta.subject,
+          exam_file: meta.exam_file,
+          exam_title: RAW_DATA.title || "",
+          exam_subtitle: RAW_DATA.subtitle || "",
+          score,
+          graded: graded.length,
+          total: questions.length,
+          pct,
+          results: questions.map((q) => ({
+            id: q.id,
+            topic: q.topic || "",
+            stem: q.stem || "",
+            options: Array.isArray(q.options) ? q.options : [],
+            is_real_exam: isRealExamQ(q),
+            real_exam_ref: getRealExamRef(q),
+            state: getGradeState(q),
+            flagged: !!flags[q.id]
+          }))
+        };
+        return { payload, filename, slugSubject, gradedCount: graded.length };
+      }
+
+      async function exportResultJson() {
+        if (exportInFlight) return;
+        const { payload, filename, slugSubject, gradedCount } = buildResultPayload();
+        if (gradedCount === 0) {
+          if (exportStatus) exportStatus.textContent = "Chưa có câu nào được chấm để lưu.";
+          return;
+        }
+        exportInFlight = true;
+        const jsonStr = JSON.stringify(payload, null, 2);
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            try {
+              if (exportStatus) exportStatus.textContent = "Đang lưu kết quả và cập nhật _EXAM_BANK.db...";
+              const resp = await fetch("/api/save-result", {
+                method: "POST",
+                headers: { "Content-Type": "application/json;charset=utf-8" },
+                body: JSON.stringify({ filename, payload })
+              });
+              if (resp.ok) {
+                const resData = await resp.json();
+                if (resData && resData.ok) {
+                  if (exportStatus) exportStatus.textContent = `Đã lưu ${resData.saved_file} & cập nhật _EXAM_BANK.db (${resData.subject})`;
+                  return;
+                }
+              }
+            } catch (e) {
+              // Rơi xuống nhánh tải file dự phòng nếu server cục bộ đã tắt
+            }
+          }
+          if (typeof window.showSaveFilePicker === "function") {
+            try {
+              const pickerId = ("gehihi_" + (slugSubject || "exam")).replace(/[^a-z0-9_-]/gi, "_").slice(0, 32);
+              const handle = await window.showSaveFilePicker({
+                id: pickerId,
+                suggestedName: filename,
+                types: [{ description: "Gehihi Exam Result JSON", accept: { "application/json": [".json"] } }]
+              });
+              const writable = await handle.createWritable();
+              await writable.write(jsonStr);
+              await writable.close();
+              if (exportStatus) exportStatus.textContent = `Đã lưu ${handle.name} (CSDL sẽ tự cập nhật)`;
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") {
+                if (exportStatus) exportStatus.textContent = "Đã hủy lưu — bấm 'Lưu lại (.json)' khi muốn lưu.";
+                return;
+              }
+            }
+          }
+          const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          if (exportStatus) exportStatus.textContent = `Đã xuất ${filename} (CSDL môn sẽ tự cập nhật sau khi lưu xong)`;
+        } finally {
+          setTimeout(() => { exportInFlight = false; }, 1200);
+        }
+      }
+
+      btnEarlySummary.addEventListener("click", () => {
+        const opening = !summaryOpen;
+        summaryOpen = opening;
+        saveSession();
+        renderSummary();
+        if (opening) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          exportResultJson();
+        }
+      });
+      btnHideSummary.addEventListener("click", () => {
+        summaryOpen = false;
+        saveSession();
+        renderSummary();
+      });
+      btnHint.addEventListener("click", () => {
+        const q = questions[currentIdx];
+        if (!q) return;
+        hintOpened[q.id] = !hintOpened[q.id];
+        saveSession();
+        renderQuestion();
+      });
+      takeawayInput.addEventListener("input", () => {
+        const q = questions[currentIdx];
+        if (!q) return;
+        const val = takeawayInput.value;
+        if (val.trim()) takeaways[q.id] = val;
+        else delete takeaways[q.id];
+        saveSession();
+        if (summaryOpen && showReviewSheet) renderReviewSheet();
+      });
+      btnFlag.addEventListener("click", () => {
+        const q = questions[currentIdx];
+        if (!q) return;
+        if (flags[q.id]) delete flags[q.id]; else flags[q.id] = true;
+        saveSession();
+        renderAll();
+      });
+      btnCheckMulti.addEventListener("click", () => {
+        const q = questions[currentIdx];
+        if (!q) return;
+        checkedMulti[q.id] = true;
+        checkAutoSummarize();
+        saveSession();
+        renderAll();
+      });
+      rubricInput.addEventListener("input", () => {
+        const q = questions[currentIdx];
+        if (!q) return;
+        answers[q.id] = rubricInput.value;
+        saveSession();
+      });
+      btnRevealRubric.addEventListener("click", () => {
+        const q = questions[currentIdx];
+        if (!q) return;
+        rubricRevealed[q.id] = true;
+        saveSession();
+        renderAll();
+      });
+      btnReviewSheet.addEventListener("click", () => {
+        showReviewSheet = !showReviewSheet;
+        renderSummary();
+      });
+      btnExportResult.addEventListener("click", () => {
+        exportResultJson();
+      });
+      btnCloseReview.addEventListener("click", () => {
+        showReviewSheet = false;
+        renderSummary();
+      });
+      btnPrev.addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; saveSession(); renderAll(); } });
+      btnNext.addEventListener("click", () => { if (currentIdx < questions.length - 1) { currentIdx++; saveSession(); renderAll(); } });
+      btnShuffle.addEventListener("click", () => {
+        openModal("Xáo trộn đề mới", "Hệ thống sẽ xáo trộn câu hỏi và đáp án (giữ nguyên nhóm câu trong cùng bệnh án). Tiếp tục?", () => resetQuiz(BASE_QUESTIONS, true));
+      });
+      btnResetAll.addEventListener("click", () => resetQuiz(BASE_QUESTIONS, true));
+      btnRetryWrong.addEventListener("click", () => {
+        const wrongIds = new Set(questions.filter((q) => getGradeState(q) === "wrong").map((q) => q.id));
+        const subset = BASE_QUESTIONS.filter((q) => wrongIds.has(q.id));
+        if (subset.length > 0) resetQuiz(subset, true);
+      });
+      btnRetryWrongFlagged.addEventListener("click", () => {
+        const ids = new Set(questions.filter((q) => getGradeState(q) === "wrong" || !!flags[q.id]).map((q) => q.id));
+        const subset = BASE_QUESTIONS.filter((q) => ids.has(q.id));
+        if (subset.length > 0) resetQuiz(subset, true);
+      });
+
+      if (!tryRestoreSession()) {
+        resetQuiz(BASE_QUESTIONS, true);
+      }
+    })();
+  </script>
+</body>
+</html>
