@@ -1,0 +1,2 @@
+# TH-C-T-P-TEST
+KDUY ĐĂNG THỰC TẬP
